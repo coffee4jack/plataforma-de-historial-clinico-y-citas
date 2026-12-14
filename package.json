@@ -1,0 +1,13 @@
+{
+  "name": "plataforma-de-historial-clinico-y-citas",
+  "private": true,
+  "scripts": {
+    "setup": "npm install --prefix landing && npm install --prefix mobile && npm install",
+    "landing": "npm run dev --prefix landing",
+    "mobile": "npm run android --prefix mobile",
+    "dev": "concurrently -n landing,mobile -c green,blue \"npm:landing\" \"npm:mobile\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

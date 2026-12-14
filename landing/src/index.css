@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --color-ink: #12313a;
+  --color-paper: #f5f9f8;
+  --color-jade: #1f8a70;
+  --color-mist: #dceFea;
+  --color-alert: #d64933;
+  --color-mute: #5e7c84;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
