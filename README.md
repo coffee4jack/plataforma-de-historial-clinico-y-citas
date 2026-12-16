@@ -13,7 +13,7 @@ npx expo start              # Metro + QR (Expo Go en teléfono real)
 npm run android             # Abre en el emulador de Android Studio
 npx expo start --clear      # Si algo se ve raro: limpia la caché
 
-# Build de desarrollo con OCR real (ML Kit, no funciona en Expo Go)
+# Build de desarrollo con OCR real (ML Kit; no funciona en Expo Go)
 npx expo run:android
 
 # Build instalable (APK)
@@ -32,15 +32,4 @@ npm run landing             # http://localhost:5173
 - `src/screens/` pacientes y `src/screens/medico/` personal de salud.
 
 ### OCR
-En Expo Go el texto escaneado es **simulado** (receta de ejemplo). Para OCR real:
-```powershell
-cd mobile
-npm install @react-native-ml-kit/text-recognition
-npx expo run:android
-```
-
-## Limpieza de READMEs
-Solo existe este archivo. Borra los demás:
-```powershell
-Remove-Item landing\README.md, mobile\README.md -ErrorAction SilentlyContinue
-```
+La dependencia de ML Kit ya está instalada. En Expo Go el texto escaneado es **simulado** (receta de ejemplo); para OCR real, inicia la build de desarrollo con `npx expo run:android` desde `mobile`.
