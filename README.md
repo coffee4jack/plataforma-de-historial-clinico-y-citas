@@ -1,36 +1,46 @@
-npx expo install @react-navigation/native @react-navigation/bottom-tabs react-native-screens react-native-safe-area-context expo-secure-store @expo/vector-icons
+# SaludHN – Plataforma de historial clínico y citas
 
+## Cómo correr (empieza aquí)
+Requisitos: Node.js LTS, Android Studio con emulador abierto, `ANDROID_HOME` configurado.
 
+```powershell
+# Instalar todo (una vez)
+npm run setup
 
-# SaludHN – app móvil + landing
+# --- App móvil (desde la carpeta mobile) ---
+cd mobile
+npx expo start              # Metro + QR (Expo Go en teléfono real)
+npm run android             # Abre en el emulador de Android Studio
+npx expo start --clear      # Si algo se ve raro: limpia la caché
 
-## 0. Requisitos (una sola vez)
-- Node.js LTS (https://nodejs.org) → verifica: `node -v` y `npm -v`
-- Android Studio con un emulador: *Device Manager → Create device* (ej. Pixel 7, imagen recomendada)
-- Variables de entorno (Windows/macOS/Linux): `ANDROID_HOME` apuntando al SDK (Android Studio → Settings → Android SDK) y agregar `platform-tools` al PATH. Verifica: `adb --version`
+# Build de desarrollo con OCR real (ML Kit, no funciona en Expo Go)
+npx expo run:android
 
-## 1. App móvil (Expo + React Native)
-```bash
-npx create-expo-app@latest saludhn-app --template blank
-cd saludhn-app
-npx expo install @react-navigation/native @react-navigation/bottom-tabs react-native-screens react-native-safe-area-context expo-secure-store @expo/vector-icons
+# Build instalable (APK)
+npx eas-cli build -p android --profile preview     # en la nube de Expo (requiere cuenta)
+npx expo prebuild; cd android; .\gradlew assembleRelease   # local
+
+# --- Landing (desde la raíz) ---
+npm run landing             # http://localhost:5173
 ```
-Copia `app/App.js` (reemplaza el existente) y la carpeta `app/src` dentro de `saludhn-app/`.
-Abre el emulador en Android Studio y luego:
-```bash
-npm run android
-```
-(También puedes usar `npx expo start` y escanear el QR con la app Expo Go en un teléfono real.)
 
-## 2. Landing (Vite + React + Tailwind)
-```bash
-npm create vite@latest landing -- --template react
-cd landing
-npm install
-npm install tailwindcss @tailwindcss/vite
+## App móvil
+- `src/theme.js`: colores y **gradiente** (`gradient.colors`, `start`, `end`, `orbs`, `orbSpeed`).
+- `src/ui/`: `Bg` (fondo animado), `Enter` y `Tap` (animaciones estilo framer-motion).
+- `src/data/repo.js`: **única capa de datos**. Hoy usa AsyncStorage; para la API real solo se cambia el interior de estas funciones.
+- `src/services/ocr.js`: escaneo + OCR + extracción de recetas. `notify.js`: recordatorios locales.
+- `src/screens/` pacientes y `src/screens/medico/` personal de salud.
+
+### OCR
+En Expo Go el texto escaneado es **simulado** (receta de ejemplo). Para OCR real:
+```powershell
+cd mobile
+npm install @react-native-ml-kit/text-recognition
+npx expo run:android
 ```
-- En `vite.config.js` agrega `import tailwindcss from '@tailwindcss/vite'` y `tailwindcss()` dentro de `plugins`.
-- Reemplaza `index.html` y `src/` con los de la carpeta `landing/`, y borra `src/App.css`.
-```bash
-npm run dev
+
+## Limpieza de READMEs
+Solo existe este archivo. Borra los demás:
+```powershell
+Remove-Item landing\README.md, mobile\README.md -ErrorAction SilentlyContinue
 ```

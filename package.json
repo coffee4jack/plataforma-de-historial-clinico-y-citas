@@ -9,5 +9,8 @@
   },
   "devDependencies": {
     "concurrently": "^9.0.0"
+  },
+  "dependencies": {
+    "@react-native-ml-kit/text-recognition": "^2.0.0"
   }
 }
