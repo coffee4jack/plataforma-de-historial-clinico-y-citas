@@ -1,28 +1,22 @@
-import { ScrollView, View, Text, StyleSheet } from 'react-native';
-import { c } from '../../theme';
+import { View } from 'react-native';
+import { useTema } from '../../theme';
 import { Enter } from '../../ui/Motion';
+import { Pantalla, T, Tarjeta, Insignia } from '../../ui/kit';
 import { agenda } from '../../data/mock';
 
 export default function Agenda({ usuario }) {
+  const { c } = useTema();
   return (
-    <ScrollView contentContainerStyle={{ padding: 20 }}>
-      <Enter><Text style={s.h}>Hola, {usuario.nombre}</Text></Enter>
-      <Enter i={1}><Text style={{ color: c.mute, marginBottom: 16 }}>Tienes {agenda.length} citas hoy</Text></Enter>
+    <Pantalla>
+      <Enter><T v="h1">{usuario.nombre}</T></Enter>
+      <Enter i={1}><T v="mute">Tienes {agenda.length} citas hoy</T></Enter>
       {agenda.map((a, i) => (
-        <Enter key={a.hora} i={i + 2} style={s.row}>
-          <Text style={s.hora}>{a.hora}</Text>
-          <View style={{ flex: 1 }}>
-            <Text style={s.nom}>{a.paciente}</Text>
-            <Text style={{ color: c.mute }}>{a.motivo}</Text>
-          </View>
-          <Text style={[s.estado, a.estado === 'En sala' && { color: c.jade }]}>{a.estado}</Text>
-        </Enter>
+        <Tarjeta key={a.hora} i={i + 2} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <T v="h3" style={{ color: c.accent, width: 52 }}>{a.hora}</T>
+          <View style={{ flex: 1 }}><T v="h3">{a.paciente}</T><T v="mute">{a.motivo}</T></View>
+          <Insignia tono={a.estado === 'En sala' ? 'ok' : a.estado === 'Pendiente' ? 'warn' : 'accent'}>{a.estado}</Insignia>
+        </Tarjeta>
       ))}
-    </ScrollView>
+    </Pantalla>
   );
 }
-const s = StyleSheet.create({
-  h: { fontSize: 26, fontWeight: '800', color: c.ink },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: c.glass, borderRadius: 14, padding: 14, marginBottom: 10 },
-  hora: { fontWeight: '800', color: c.jade, width: 50 }, nom: { fontWeight: '700', color: c.ink, fontSize: 16 }, estado: { color: c.mute, fontSize: 12, fontWeight: '600' },
-});

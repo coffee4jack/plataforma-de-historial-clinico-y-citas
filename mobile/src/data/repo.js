@@ -1,17 +1,20 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { consultas, interconsultas } from './mock';
-// Única capa de datos. Hoy: AsyncStorage local. Mañana: reemplazar el interior por fetch() a la API (Django).
+import expedienteLocal from './expediente.json';
+
+// ÚNICA capa de datos. Hoy: archivo local expediente.json + AsyncStorage.
+// Mañana: cada función hará fetch() a la API (Django). El JSON ya tiene la forma de la respuesta.
 let uid = 'anon';
 export const setUser = (id) => { uid = id; };
 const key = (k) => `${uid}:${k}`;
 const read = async (k, d) => JSON.parse((await AsyncStorage.getItem(key(k))) ?? 'null') ?? d;
 const write = (k, v) => AsyncStorage.setItem(key(k), JSON.stringify(v));
+const porFecha = (a, b) => (b.fecha + b.hora).localeCompare(a.fecha + a.hora);
 
 export const api = {
-  login: async ({ identidad, rol }) => ({ identidad, rol, nombre: rol === 'medico' ? 'Dr. de prueba' : 'Paciente de prueba' }),
-  getExpediente: async () => ({ consultas, interconsultas }), // TODO: GET /api/pacientes/me/expediente
-  listCitas: () => read('citas', []),
-  addCita: async (c) => write('citas', [c, ...(await read('citas', []))]),
+  login: async ({ identidad, rol }) => ({ identidad, rol, nombre: rol === 'medico' ? 'Dr. de prueba' : expedienteLocal.paciente.nombre }),
+  getExpediente: async () => expedienteLocal, // TODO: GET /api/pacientes/me/expediente
+  listCitas: async () => [...(await read('citas', [])), ...expedienteLocal.citas].sort(porFecha), // TODO: GET /api/citas
+  addCita: async (cita) => write('citas', [cita, ...(await read('citas', []))]), // TODO: POST /api/citas
   listDocs: () => read('docs', []),
   saveDoc: async (d) => {
     const n = { id: Date.now().toString(), creado: new Date().toISOString(), ...d };

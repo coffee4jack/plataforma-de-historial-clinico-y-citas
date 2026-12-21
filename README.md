@@ -55,22 +55,36 @@ npx expo prebuild; cd android; .\gradlew assembleRelease  # APK local
 
 | Pantalla | Rol | Contenido |
 |---|---|---|
-| Login | todos | Acceso de paciente o "Iniciar sesión como personal de salud" |
-| Inicio, Citas | paciente | Próximas citas; agendar y pagar (simulado) |
-| **Expediente** | paciente | Consultas por especialidad, **interconsultas**, recetas y resultados, con filtros |
+| Login | todos | Acceso de paciente o "Iniciar sesión como personal de salud"; botón de tema |
+| Inicio | paciente | Próxima cita, especialidades y accesos rápidos (expediente, recetas, resultados) |
+| **Citas** | paciente | **Próximas**, **Pasadas** (agrupadas por mes, con la consulta, recetas y resultados de cada cita) y **Agendar** (especialidad, médico, fecha, hora, pago simulado) |
+| **Expediente** | paciente | Ficha del paciente y alergias; secciones Resumen, Consultas, Interconsultas, Recetas, Resultados e Historia (antecedentes, vacunas, signos vitales); filtro por especialidad |
 | Documentos | ambos | Escanear con cámara o galería, OCR, título y recordatorios de recetas |
 | Agenda, Pacientes | personal de salud | Citas del día y búsqueda de pacientes |
-| Perfil | todos | Ficha de emergencia y cerrar sesión |
+| Perfil | todos | Apariencia (oscuro/claro), ficha de emergencia y cerrar sesión |
 
-**Modelo del expediente** (igual al que tendrá el backend): una *Consulta* (fecha, institución, especialidad, médico, diagnóstico, notas) tiene *resultados* y *recetas*; una *Interconsulta* conecta una consulta de origen con una especialidad destino y un estado (solicitada o atendida).
+### Diseño y tema (`src/theme.js`)
+- **Modo oscuro por defecto**, con opción Oscuro/Claro en Perfil (y en el login). La elección se guarda en el dispositivo.
+- `paletas`: colores de cada modo. `fondo`: degradado base de arriba-izquierda a abajo-derecha.
+- `luz`: grupo de colores de la luz de fondo, opacidad, `cicloMs` (más alto = más lento), rango de `altura` y tamaño. Cada color aparece y desaparece lentamente cambiando de posición y de altura.
+- `motion`: duración y escalonado de las animaciones. Son sobrias, sin rebote (`Enter` y `Tap` en `src/ui/Motion.js`).
+- `src/ui/kit.js`: componentes compartidos (tarjetas, botones, chips, insignias). Las pantallas no definen colores propios: todo sale del tema.
 
-**Estructura**
-- `src/theme.js`: colores y **gradiente** (`gradient.colors`, `start`, `end`, `orbs`, `orbSpeed`). Es el único fondo de la app: no pongas gradientes dentro de las pantallas.
-- `src/ui/`: `Bg` (fondo animado), `Enter` y `Tap` (animaciones estilo framer-motion).
-- `src/data/repo.js`: **única capa de datos** (hoy AsyncStorage y `mock.js`; para la API real solo se cambia su interior). Los `TODO` marcan los endpoints futuros.
+### Datos locales y expediente (`src/data/`)
+- `expediente.json` es el **archivo local temporal** del expediente. Tiene la forma exacta que tendrá la respuesta de la API, para que la web use el mismo formato: `paciente`, `alergias`, `condiciones`, `antecedentes`, `vacunas`, `signosVitales`, `consultas`, `interconsultas`, `recetas`, `resultados` y `citas`. Las listas están normalizadas (cada registro tiene `id` y los hijos apuntan con `consultaId`), como serán las tablas de la base de datos. Todos los datos son ficticios.
+- `repo.js` es la **única capa de datos**: hoy lee ese JSON y AsyncStorage; para la API real solo se cambia el interior de sus funciones (los `TODO` marcan los endpoints).
+- `mock.js`: catálogo temporal de médicos y datos del personal de salud.
+
+### Estructura
+- `src/ui/`: `Bg` (fondo animado), `Motion` (animaciones), `kit` (componentes).
+- `src/utils/fechas.js`: fechas en español.
 - `src/services/`: `ocr.js` (escaneo, OCR y extracción de recetas) y `notify.js` (recordatorios locales).
+- `src/screens/` pacientes y `src/screens/medico/` personal de salud.
 
 **OCR**: en Expo Go el texto es **simulado**; para OCR real usa `npx expo run:android`.
+
+## 3b. Landing
+Diseño inspirado en tiendas de tecnología (barra promocional, categorías, banners, cinta de mensajes, cuadrícula de servicios y pie de 4 columnas), con modo oscuro por defecto y botón de tema. Los colores y la luz de fondo están en `landing/src/index.css`. Es una web estática: se publica con AWS Amplify (ver `AWS_AMPLIFY.md`) y, más adelante, en su propio contenedor.
 
 ## 4. Solución de problemas
 
@@ -85,7 +99,7 @@ npx expo prebuild; cd android; .\gradlew assembleRelease  # APK local
 | La app no abre en el emulador | Abre el emulador primero y revisa `adb devices` |
 
 ## 5. Hoja de ruta
-1. ✅ App móvil base, landing, expediente con interconsultas.
-2. Backend: Django + DRF, PostgreSQL (con pgvector) y landing en contenedores, con `docker-compose`.
+1. ✅ App móvil base, landing, expediente con interconsultas, modo oscuro/claro y citas organizadas.
+2. Backend: Django + DRF, PostgreSQL (con pgvector) y landing en contenedores, con `docker-compose`. El JSON del expediente define los modelos.
 3. RAG sin modelo: tablas, ingesta, interfaces `Embedder`/`LLM` y endpoint de consulta filtrado por paciente.
-4. Login inteligente (huella, correo, teléfono), acceso de emergencia, medicamentos y farmacias, pagos reales.
+4. Expediente en la web (mismo JSON/API), login inteligente (huella, correo, teléfono), acceso de emergencia, medicamentos y farmacias, pagos reales.

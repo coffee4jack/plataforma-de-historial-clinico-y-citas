@@ -1,0 +1,313 @@
+{
+  "schemaVersion": "1.0",
+  "paciente": {
+    "id": "pac-0001",
+    "expediente": "EXP-2026-00421",
+    "nombre": "María Fernanda López",
+    "identidad": "0801-1992-00000",
+    "nacimiento": "1992-04-18",
+    "sexo": "Femenino",
+    "tipoSangre": "O+",
+    "telefono": "+504 9999-0000",
+    "direccion": "Tegucigalpa, Francisco Morazán",
+    "contactoEmergencia": {
+      "nombre": "Carlos López",
+      "parentesco": "Hermano",
+      "telefono": "+504 9888-0000"
+    }
+  },
+  "alergias": [
+    {
+      "id": "ale-1",
+      "sustancia": "Penicilina",
+      "reaccion": "Erupción cutánea",
+      "gravedad": "Moderada"
+    }
+  ],
+  "condiciones": [
+    {
+      "id": "cond-1",
+      "nombre": "Hipertensión arterial",
+      "cie10": "I10",
+      "desde": "2026-10-02",
+      "estado": "Activa"
+    },
+    {
+      "id": "cond-2",
+      "nombre": "Dermatitis de contacto",
+      "cie10": "L25.9",
+      "desde": "2026-03-07",
+      "estado": "Resuelta"
+    }
+  ],
+  "antecedentes": {
+    "personales": [
+      "Sin cirugías previas"
+    ],
+    "familiares": [
+      "Padre: hipertensión",
+      "Madre: diabetes tipo 2"
+    ]
+  },
+  "vacunas": [
+    {
+      "nombre": "Influenza",
+      "fecha": "2026-05-02"
+    },
+    {
+      "nombre": "COVID-19 (refuerzo)",
+      "fecha": "2025-03-10"
+    },
+    {
+      "nombre": "Tétanos",
+      "fecha": "2024-09-15"
+    }
+  ],
+  "signosVitales": [
+    {
+      "fecha": "2026-10-20",
+      "pa": "134/86",
+      "fc": 72,
+      "temp": 36.6,
+      "peso": 68,
+      "talla": 165
+    },
+    {
+      "fecha": "2026-10-02",
+      "pa": "138/88",
+      "fc": 76,
+      "temp": 36.7,
+      "peso": 68,
+      "talla": 165
+    }
+  ],
+  "consultas": [
+    {
+      "id": "con-4",
+      "fecha": "2026-10-20",
+      "institucion": "Hospital Escuela",
+      "especialidad": "Cardiología",
+      "medico": "Dr. Mario Cruz",
+      "motivo": "Valoración por hipertensión",
+      "diagnostico": "Hipertensión arterial leve, sin daño de órgano blanco",
+      "cie10": "I10",
+      "notas": "Control en 3 meses. Continuar losartán.",
+      "citaId": "cita-4"
+    },
+    {
+      "id": "con-3",
+      "fecha": "2026-10-02",
+      "institucion": "Clínica Central",
+      "especialidad": "Medicina general",
+      "medico": "Dra. Ana Medina",
+      "motivo": "Control de presión arterial",
+      "diagnostico": "Hipertensión arterial leve",
+      "cie10": "I10",
+      "notas": "Se solicita valoración cardiológica.",
+      "citaId": "cita-3"
+    },
+    {
+      "id": "con-2",
+      "fecha": "2026-08-19",
+      "institucion": "Hospital Escuela",
+      "especialidad": "Medicina interna",
+      "medico": "Dra. Lucía Fonseca",
+      "motivo": "Chequeo anual",
+      "diagnostico": "Sin hallazgos relevantes",
+      "cie10": "Z00.0",
+      "notas": "Se sugiere plan alimentario.",
+      "citaId": "cita-2"
+    },
+    {
+      "id": "con-1",
+      "fecha": "2026-03-07",
+      "institucion": "Clínica Central",
+      "especialidad": "Dermatología",
+      "medico": "Dr. Pablo Rivera",
+      "motivo": "Erupción en brazos",
+      "diagnostico": "Dermatitis de contacto",
+      "cie10": "L25.9",
+      "notas": "Evitar el producto sospechoso.",
+      "citaId": "cita-1"
+    }
+  ],
+  "interconsultas": [
+    {
+      "id": "int-1",
+      "consultaId": "con-3",
+      "fecha": "2026-10-02",
+      "origen": "Medicina general",
+      "destino": "Cardiología",
+      "motivo": "Valoración por hipertensión",
+      "estado": "Atendida",
+      "respuestaConsultaId": "con-4",
+      "respuesta": "Sin daño de órgano blanco. Control en 3 meses."
+    },
+    {
+      "id": "int-2",
+      "consultaId": "con-2",
+      "fecha": "2026-08-19",
+      "origen": "Medicina interna",
+      "destino": "Nutrición",
+      "motivo": "Plan alimentario",
+      "estado": "Solicitada",
+      "respuestaConsultaId": null,
+      "respuesta": null
+    }
+  ],
+  "recetas": [
+    {
+      "id": "rec-1",
+      "consultaId": "con-3",
+      "fecha": "2026-10-02",
+      "medico": "Dra. Ana Medina",
+      "medicamento": "Losartán",
+      "dosis": "50 mg",
+      "indicacion": "Una al día por la mañana",
+      "duracionDias": 90,
+      "estado": "Vigente"
+    },
+    {
+      "id": "rec-2",
+      "consultaId": "con-2",
+      "fecha": "2026-08-19",
+      "medico": "Dra. Lucía Fonseca",
+      "medicamento": "Acetaminofén",
+      "dosis": "500 mg",
+      "indicacion": "Cada 8 horas si hay dolor",
+      "duracionDias": 3,
+      "estado": "Finalizada"
+    },
+    {
+      "id": "rec-3",
+      "consultaId": "con-1",
+      "fecha": "2026-03-07",
+      "medico": "Dr. Pablo Rivera",
+      "medicamento": "Hidrocortisona 1% crema",
+      "dosis": "Capa fina",
+      "indicacion": "Dos veces al día",
+      "duracionDias": 7,
+      "estado": "Finalizada"
+    }
+  ],
+  "resultados": [
+    {
+      "id": "res-1",
+      "consultaId": "con-4",
+      "fecha": "2026-10-20",
+      "tipo": "Examen",
+      "nombre": "Electrocardiograma",
+      "valor": "Ritmo sinusal normal",
+      "referencia": null,
+      "estado": "Normal"
+    },
+    {
+      "id": "res-2",
+      "consultaId": "con-4",
+      "fecha": "2026-10-20",
+      "tipo": "Laboratorio",
+      "nombre": "Colesterol total",
+      "valor": "192 mg/dL",
+      "referencia": "< 200 mg/dL",
+      "estado": "Normal"
+    },
+    {
+      "id": "res-3",
+      "consultaId": "con-3",
+      "fecha": "2026-10-02",
+      "tipo": "Examen físico",
+      "nombre": "Presión arterial",
+      "valor": "138/88 mmHg",
+      "referencia": "< 120/80 mmHg",
+      "estado": "Alterado"
+    },
+    {
+      "id": "res-4",
+      "consultaId": "con-2",
+      "fecha": "2026-08-19",
+      "tipo": "Laboratorio",
+      "nombre": "Hemograma",
+      "valor": "Dentro de rangos normales",
+      "referencia": null,
+      "estado": "Normal"
+    },
+    {
+      "id": "res-5",
+      "consultaId": "con-2",
+      "fecha": "2026-08-19",
+      "tipo": "Laboratorio",
+      "nombre": "Glucosa en ayunas",
+      "valor": "92 mg/dL",
+      "referencia": "70–99 mg/dL",
+      "estado": "Normal"
+    }
+  ],
+  "citas": [
+    {
+      "id": "cita-p",
+      "fecha": "2027-01-20",
+      "hora": "09:00",
+      "doctor": "Dr. Mario Cruz",
+      "especialidad": "Cardiología",
+      "institucion": "Hospital Escuela",
+      "estado": "Programada",
+      "pagada": true,
+      "consultaId": null
+    },
+    {
+      "id": "cita-x",
+      "fecha": "2026-11-10",
+      "hora": "10:30",
+      "doctor": "Lic. Rosa Alvarado",
+      "especialidad": "Nutrición",
+      "institucion": "Clínica Central",
+      "estado": "Cancelada",
+      "pagada": false,
+      "consultaId": null
+    },
+    {
+      "id": "cita-4",
+      "fecha": "2026-10-20",
+      "hora": "09:00",
+      "doctor": "Dr. Mario Cruz",
+      "especialidad": "Cardiología",
+      "institucion": "Hospital Escuela",
+      "estado": "Completada",
+      "pagada": true,
+      "consultaId": "con-4"
+    },
+    {
+      "id": "cita-3",
+      "fecha": "2026-10-02",
+      "hora": "08:30",
+      "doctor": "Dra. Ana Medina",
+      "especialidad": "Medicina general",
+      "institucion": "Clínica Central",
+      "estado": "Completada",
+      "pagada": true,
+      "consultaId": "con-3"
+    },
+    {
+      "id": "cita-2",
+      "fecha": "2026-08-19",
+      "hora": "14:00",
+      "doctor": "Dra. Lucía Fonseca",
+      "especialidad": "Medicina interna",
+      "institucion": "Hospital Escuela",
+      "estado": "Completada",
+      "pagada": true,
+      "consultaId": "con-2"
+    },
+    {
+      "id": "cita-1",
+      "fecha": "2026-03-07",
+      "hora": "10:30",
+      "doctor": "Dr. Pablo Rivera",
+      "especialidad": "Dermatología",
+      "institucion": "Clínica Central",
+      "estado": "Completada",
+      "pagada": true,
+      "consultaId": "con-1"
+    }
+  ]
+}

@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
-import { ScrollView, View, Text, TextInput, Image, Alert, ActivityIndicator, StyleSheet } from 'react-native';
-import { c } from '../theme';
+import { View, Image, Alert, ActivityIndicator } from 'react-native';
+import { useTema } from '../theme';
 import { Enter, Tap } from '../ui/Motion';
+import { Pantalla, T, Tarjeta, Boton, Campo, Vacio } from '../ui/kit';
 import { api } from '../data/repo';
 import { escanear } from '../services/ocr';
 import { programarRecordatorios } from '../services/notify';
 
 // Pantalla compartida por pacientes y personal de salud.
 export default function Documentos() {
+  const { c } = useTema();
   const [docs, setDocs] = useState([]);
   const [b, setB] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -15,7 +17,7 @@ export default function Documentos() {
 
   const scan = async (fuente) => {
     setBusy(true);
-    try { const r = await escanear(fuente); if (r) setB(r); } catch (e) { Alert.alert('No se pudo escanear', String(e.message ?? e)); }
+    try { const r = await escanear(fuente); if (r) setB(r); } catch (err) { Alert.alert('No se pudo escanear', String(err.message ?? err)); }
     setBusy(false);
   };
   const guardar = async () => {
@@ -27,51 +29,40 @@ export default function Documentos() {
   const borrar = async (id) => { await api.deleteDoc(id); setDocs(docs.filter((d) => d.id !== id)); };
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 20 }}>
-      <Enter style={s.fila}>
-        <Tap style={[s.btn, { flex: 1 }]} onPress={() => scan('camara')}><Text style={s.btnTxt}>Escanear</Text></Tap>
-        <Tap style={[s.btn, s.sec]} onPress={() => scan('galeria')}><Text style={[s.btnTxt, { color: c.jade }]}>Galería</Text></Tap>
+    <Pantalla>
+      <Enter>
+        <View style={{ flexDirection: 'row', gap: 10 }}>
+          <Boton onPress={() => scan('camara')} style={{ flex: 1 }}>Escanear</Boton>
+          <Boton suave onPress={() => scan('galeria')}>Galería</Boton>
+        </View>
       </Enter>
-      {busy && <ActivityIndicator color={c.jade} style={{ margin: 16 }} />}
+      {busy && <ActivityIndicator color={c.accent} style={{ margin: 16 }} />}
 
       {b && (
-        <Enter style={s.card}>
-          <Image source={{ uri: b.uri }} style={s.img} />
-          {b.simulado && <Text style={s.aviso}>OCR simulado (Expo Go). Con un build de desarrollo se lee el texto real.</Text>}
-          <Text style={s.lbl}>Título</Text>
-          <TextInput style={s.input} value={b.titulo} onChangeText={(t) => setB({ ...b, titulo: t })} />
-          <Text style={s.lbl}>Tipo: {b.tipo}</Text>
-          {b.recordatorios.map((r, i) => (
-            <Text key={i} style={s.med}>{r.medicamento} {r.dosis} · cada {r.cadaHoras} h{r.dias ? ` · ${r.dias} días` : ''}</Text>
-          ))}
-          <View style={s.fila}>
-            <Tap style={[s.btn, { flex: 1 }]} onPress={guardar}><Text style={s.btnTxt}>Guardar</Text></Tap>
-            <Tap style={[s.btn, s.sec]} onPress={() => setB(null)}><Text style={[s.btnTxt, { color: c.jade }]}>Descartar</Text></Tap>
+        <Tarjeta i={1}>
+          <Image source={{ uri: b.uri }} style={{ width: '100%', height: 160, borderRadius: 12, marginBottom: 10 }} />
+          {b.simulado && <T v="mute" style={{ marginBottom: 8 }}>OCR simulado (Expo Go). Con un build de desarrollo se lee el texto real.</T>}
+          <T v="etq">TÍTULO</T>
+          <Campo value={b.titulo} onChangeText={(t) => setB({ ...b, titulo: t })} style={{ marginTop: 6 }} />
+          <T v="etq">TIPO: {b.tipo.toUpperCase()}</T>
+          {b.recordatorios.map((r) => <T key={r.medicamento} style={{ fontWeight: '600', marginTop: 4 }}>{r.medicamento} {r.dosis} · cada {r.cadaHoras} h{r.dias ? ` · ${r.dias} días` : ''}</T>)}
+          <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
+            <Boton onPress={guardar} style={{ flex: 1 }}>Guardar</Boton>
+            <Boton suave onPress={() => setB(null)}>Descartar</Boton>
           </View>
-        </Enter>
+        </Tarjeta>
       )}
 
-      {docs.length === 0 && !b && <Enter i={1}><Text style={{ color: c.mute, marginTop: 20 }}>Aún no tienes documentos. Escanea una receta o un resultado.</Text></Enter>}
+      {docs.length === 0 && !b && <Vacio>Aún no hay documentos. Escanea una receta o un resultado.</Vacio>}
       {docs.map((d, i) => (
-        <Enter key={d.id} i={i} style={s.item}>
+        <Tarjeta key={d.id} i={i} style={{ flexDirection: 'row', alignItems: 'center' }}>
           <View style={{ flex: 1 }}>
-            <Text style={s.tit}>{d.titulo}</Text>
-            <Text style={{ color: c.mute }}>{d.tipo} · {d.creado.slice(0, 10)}</Text>
+            <T v="h3">{d.titulo}</T>
+            <T v="mute">{d.tipo} · {d.creado.slice(0, 10)}</T>
           </View>
-          <Tap onPress={() => borrar(d.id)}><Text style={{ color: c.alert, fontWeight: '600' }}>Borrar</Text></Tap>
-        </Enter>
+          <Tap onPress={() => borrar(d.id)}><T style={{ color: c.alert, fontWeight: '600' }}>Borrar</T></Tap>
+        </Tarjeta>
       ))}
-    </ScrollView>
+    </Pantalla>
   );
 }
-const s = StyleSheet.create({
-  fila: { flexDirection: 'row', gap: 10, marginTop: 4 },
-  btn: { backgroundColor: c.jade, padding: 14, borderRadius: 14, alignItems: 'center', paddingHorizontal: 20 }, btnTxt: { color: c.white, fontWeight: '700' },
-  sec: { backgroundColor: c.mist },
-  card: { backgroundColor: c.glass, borderRadius: 14, padding: 14, marginTop: 14 },
-  img: { width: '100%', height: 160, borderRadius: 10, marginBottom: 10 },
-  aviso: { color: c.mute, fontSize: 12, marginBottom: 8 }, lbl: { color: c.mute, marginTop: 6, marginBottom: 4 },
-  input: { backgroundColor: c.white, borderWidth: 1, borderColor: c.line, borderRadius: 10, padding: 10, color: c.ink },
-  med: { color: c.ink, fontWeight: '600', marginTop: 4 },
-  item: { flexDirection: 'row', alignItems: 'center', backgroundColor: c.glass, borderRadius: 14, padding: 14, marginTop: 10 }, tit: { fontWeight: '700', color: c.ink },
-});

@@ -2,38 +2,49 @@ import { useEffect } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Defs, RadialGradient, Stop, Circle } from 'react-native-svg';
-import Animated, { useSharedValue, useAnimatedStyle, withRepeat, withTiming, Easing } from 'react-native-reanimated';
-import { gradient as g } from '../theme';
+import Animated, { Easing, useSharedValue, useAnimatedStyle, withRepeat, withTiming } from 'react-native-reanimated';
+import { useTema, fondo, luz } from '../theme';
 
-function Orb({ i, color, size, x, y, dx, dy }) {
-  const t = useSharedValue(0);
-  useEffect(() => {
-    t.value = withRepeat(withTiming(1, { duration: g.orbSpeed + i * 2500, easing: Easing.inOut(Easing.sin) }), -1, true);
-  }, [i, t]);
-  const st = useAnimatedStyle(() => ({ transform: [{ translateX: dx * t.value }, { translateY: dy * t.value }, { scale: 1 + 0.25 * t.value }] }));
+function Luz({ i, n, color, t, w, h, size, maxOp, a0, a1 }) {
+  const st = useAnimatedStyle(() => {
+    const u = (t.value + i / n) % 1;
+    const o = Math.sin(Math.PI * u);
+    const alto = 0.5 + 0.5 * Math.sin(2 * Math.PI * u + i * 1.7);
+    return {
+      opacity: o * o * maxOp,
+      transform: [
+        { translateX: w * (0.5 + 0.35 * Math.sin(2 * Math.PI * u + i * 2.1)) - size / 2 },
+        { translateY: h * (a0 + (a1 - a0) * alto) - size / 2 },
+        { scaleY: 0.8 + 0.4 * alto },
+      ],
+    };
+  });
   return (
-    <Animated.View style={[{ position: 'absolute', left: x, top: y, width: size, height: size }, st]}>
+    <Animated.View style={[{ position: 'absolute', left: 0, top: 0, width: size, height: size }, st]}>
       <Svg width={size} height={size}>
         <Defs>
-          <RadialGradient id={`o${i}`} cx="50%" cy="50%" r="50%">
-            <Stop offset="0" stopColor={color} stopOpacity={g.orbOpacity} />
+          <RadialGradient id={`l${i}`} cx="50%" cy="50%" r="50%">
+            <Stop offset="0" stopColor={color} stopOpacity="1" />
             <Stop offset="1" stopColor={color} stopOpacity="0" />
           </RadialGradient>
         </Defs>
-        <Circle cx={size / 2} cy={size / 2} r={size / 2} fill={`url(#o${i})`} />
+        <Circle cx={size / 2} cy={size / 2} r={size / 2} fill={`url(#l${i})`} />
       </Svg>
     </Animated.View>
   );
 }
 
 export default function Bg() {
+  const { modo } = useTema();
   const { width: w, height: h } = useWindowDimensions();
-  const P = [[-0.4, -0.05, 0.5, 0.1], [0.3, 0.25, -0.5, -0.1], [-0.2, 0.6, 0.4, -0.15]];
+  const t = useSharedValue(0);
+  useEffect(() => { t.value = withRepeat(withTiming(1, { duration: luz.cicloMs, easing: Easing.linear }), -1, false); }, [t]);
+  const colores = luz.colores[modo];
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
-      <LinearGradient colors={g.colors} start={g.start} end={g.end} style={StyleSheet.absoluteFill} />
-      {g.orbs.map((col, i) => (
-        <Orb key={i} i={i} color={col} size={w * 1.1} x={w * P[i % 3][0]} y={h * P[i % 3][1]} dx={w * P[i % 3][2]} dy={h * P[i % 3][3]} />
+      <LinearGradient colors={fondo.colores[modo]} start={fondo.start} end={fondo.end} style={StyleSheet.absoluteFill} />
+      {colores.map((col, i) => (
+        <Luz key={`${modo}${i}`} i={i} n={colores.length} color={col} t={t} w={w} h={h} size={w * luz.tamano} maxOp={luz.opacidad[modo]} a0={luz.altura[0]} a1={luz.altura[1]} />
       ))}
     </View>
   );
