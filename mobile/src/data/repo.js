@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { consultas, interconsultas } from './mock';
 // Única capa de datos. Hoy: AsyncStorage local. Mañana: reemplazar el interior por fetch() a la API (Django).
 let uid = 'anon';
 export const setUser = (id) => { uid = id; };
@@ -8,6 +9,7 @@ const write = (k, v) => AsyncStorage.setItem(key(k), JSON.stringify(v));
 
 export const api = {
   login: async ({ identidad, rol }) => ({ identidad, rol, nombre: rol === 'medico' ? 'Dr. de prueba' : 'Paciente de prueba' }),
+  getExpediente: async () => ({ consultas, interconsultas }), // TODO: GET /api/pacientes/me/expediente
   listCitas: () => read('citas', []),
   addCita: async (c) => write('citas', [c, ...(await read('citas', []))]),
   listDocs: () => read('docs', []),

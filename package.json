@@ -5,12 +5,10 @@
     "setup": "npm install --prefix landing && npm install --prefix mobile && npm install",
     "landing": "npm run dev --prefix landing",
     "mobile": "npm run android --prefix mobile",
-    "dev": "concurrently -n landing,mobile -c green,blue \"npm:landing\" \"npm:mobile\""
+    "dev": "concurrently -n landing,mobile -c green,blue \"npm:landing\" \"npm:mobile\"",
+    "lint": "npm run lint --prefix mobile && npm run lint --prefix landing"
   },
   "devDependencies": {
     "concurrently": "^9.0.0"
-  },
-  "dependencies": {
-    "@react-native-ml-kit/text-recognition": "^2.0.0"
   }
 }

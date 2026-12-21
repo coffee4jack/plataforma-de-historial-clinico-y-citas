@@ -14,8 +14,13 @@ const AP = Animated.createAnimatedComponent(Pressable);
 export function Tap({ style, onPress, children, ...p }) {
   const s = useSharedValue(1);
   const a = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
+  // Reanimated shared values are intentionally updated by press events, not during render.
+  // eslint-disable-next-line react-hooks/immutability -- Reanimated updates shared values from event callbacks.
+  const pressIn = () => { s.value = withSpring(0.95, spring); };
+  // eslint-disable-next-line react-hooks/immutability -- Reanimated updates shared values from event callbacks.
+  const pressOut = () => { s.value = withSpring(1, spring); };
   return (
-    <AP onPressIn={() => (s.value = withSpring(0.95, spring))} onPressOut={() => (s.value = withSpring(1, spring))} onPress={onPress} style={[style, a]} {...p}>
+    <AP onPressIn={pressIn} onPressOut={pressOut} onPress={onPress} style={[style, a]} {...p}>
       {children}
     </AP>
   );

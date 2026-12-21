@@ -11,14 +11,14 @@ import { api, setUser } from './src/data/repo';
 import Login from './src/screens/Login';
 import Inicio from './src/screens/Inicio';
 import Citas from './src/screens/Citas';
-import Historial from './src/screens/Historial';
+import Expediente from './src/screens/Expediente';
 import Perfil from './src/screens/Perfil';
 import Documentos from './src/screens/Documentos';
 import Agenda from './src/screens/medico/Agenda';
 import Pacientes from './src/screens/medico/Pacientes';
 
 const Tab = createBottomTabNavigator();
-const iconos = { Inicio: 'home', Citas: 'calendar', Historial: 'document-text', Perfil: 'person', Agenda: 'calendar', Pacientes: 'people', Documentos: 'scan' };
+const iconos = { Inicio: 'home', Citas: 'calendar', Expediente: 'folder-open', Perfil: 'person', Agenda: 'calendar', Pacientes: 'people', Documentos: 'scan' };
 const tema = { ...DefaultTheme, colors: { ...DefaultTheme.colors, background: 'transparent' } };
 
 export default function App() {
@@ -58,7 +58,7 @@ export default function App() {
                 <Tab.Screen name="Inicio">{() => <Inicio usuario={usuario} citas={citas} />}</Tab.Screen>
                 <Tab.Screen name="Citas">{() => <Citas onAgendar={agendar} />}</Tab.Screen>
                 <Tab.Screen name="Documentos" component={Documentos} />
-                <Tab.Screen name="Historial" component={Historial} />
+                <Tab.Screen name="Expediente" component={Expediente} />
                 <Tab.Screen name="Perfil">{() => <Perfil usuario={usuario} onSalir={salir} />}</Tab.Screen>
               </>)}
             </Tab.Navigator>

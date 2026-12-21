@@ -9,7 +9,7 @@ function Orb({ i, color, size, x, y, dx, dy }) {
   const t = useSharedValue(0);
   useEffect(() => {
     t.value = withRepeat(withTiming(1, { duration: g.orbSpeed + i * 2500, easing: Easing.inOut(Easing.sin) }), -1, true);
-  }, []);
+  }, [i, t]);
   const st = useAnimatedStyle(() => ({ transform: [{ translateX: dx * t.value }, { translateY: dy * t.value }, { scale: 1 + 0.25 * t.value }] }));
   return (
     <Animated.View style={[{ position: 'absolute', left: x, top: y, width: size, height: size }, st]}>
