@@ -1,0 +1,20 @@
+version: 1
+applications:
+  - appRoot: landing
+    frontend:
+      buildPath: /
+      phases:
+        preBuild:
+          commands:
+            - npm ci --prefix landing
+            - node --version
+        build:
+          commands:
+            - npm run build --prefix landing
+      artifacts:
+        baseDirectory: landing/dist
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - landing/node_modules/**/*

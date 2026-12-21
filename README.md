@@ -2,6 +2,8 @@
 
 Citas, pagos y expediente médico desde el teléfono. Hoy: app móvil (Expo + React Native) y landing (Vite + React + Tailwind). Siguiente: backend Django + PostgreSQL en contenedores y RAG para médicos.
 
+Para publicar la landing en AWS Amplify con el plan gratuito, sigue [`AWS_AMPLIFY.md`](AWS_AMPLIFY.md).
+
 ## 1. Instalación (primera vez)
 
 **Requisitos**
