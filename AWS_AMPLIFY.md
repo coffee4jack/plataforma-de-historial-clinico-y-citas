@@ -12,7 +12,7 @@ Esta configuración publica únicamente la web estática de `landing/` (Vite + R
 ## Conectar el repositorio
 
 1. Abre [AWS Amplify](https://console.aws.amazon.com/amplify/) y elige crear una aplicación web alojada desde Git.
-2. Conecta GitHub y selecciona `coffee4jack/plataforma-de-historial-clinico-y-citas` y la rama `version_1.0.2`.
+2. Conecta GitHub y selecciona `coffee4jack/plataforma-de-historial-clinico-y-citas` y la rama `main`.
 3. Configura la raíz de la aplicación como `landing`. Amplify debe establecer `AMPLIFY_MONOREPO_APP_ROOT=landing`; si la app ya existía, confirma este valor en las variables de entorno.
 4. Conserva la configuración de build del repositorio en `amplify.yml`. Si la consola solicita valores manuales, usa:
    - Instalar: `npm ci --prefix landing`
@@ -33,7 +33,7 @@ npm run build --prefix landing
 
 El build debe terminar correctamente y generar `landing/dist/`. La landing actual no usa rutas de una SPA, así que no requiere una regla de rewrite. Si más adelante se agregan rutas cliente, configura una rewrite de Amplify hacia `/index.html`.
 
-Los siguientes pushes a `version_1.0.2` activan nuevos despliegues. Revisa los logs de build y **Billing → Free Tier/Amplify usage** periódicamente.
+Los siguientes pushes a `main` activan nuevos despliegues. Revisa los logs de build y **Billing → Free Tier/Amplify usage** periódicamente.
 
 ## Costos y límites
 
