@@ -15,8 +15,8 @@ export function T({ v = 'p', style, children, ...p }) {
 }
 
 export function Tarjeta({ children, style, i, onPress }) {
-  const { c, modo } = useTema();
-  const base = { backgroundColor: c.card, borderColor: c.line, borderWidth: modo === 'dark' ? 1 : 0, borderRadius: 24, padding: 18, marginTop: 12 };
+  const { c } = useTema();
+  const base = { backgroundColor: c.card, borderColor: c.line, borderWidth: 0, borderRadius: 24, padding: 18, marginTop: 12 };
   const cuerpo = onPress
     ? <Tap onPress={onPress} style={[base, style]}><CardTema>{children}</CardTema></Tap>
     : <View style={[base, style]}><CardTema>{children}</CardTema></View>;
@@ -32,18 +32,20 @@ export function Boton({ children, onPress, suave, style }) {
   );
 }
 
-export function Chip({ activo, children, onPress }) {
+export function Chip({ activo, children, onPress, colores, disabled = false }) {
   const { c } = useTema();
+  const fondo = activo ? colores?.activoFondo ?? c.accent : colores?.inactivoFondo ?? c.soft;
+  const texto = activo ? colores?.activoTexto ?? '#FFFFFF' : colores?.inactivoTexto ?? c.ink;
   return (
-    <Tap onPress={onPress} style={{ paddingVertical: 8, paddingHorizontal: 16, borderRadius: 999, marginRight: 8, backgroundColor: activo ? c.accent : c.soft }}>
-      <Text style={{ color: activo ? '#FFFFFF' : c.ink, fontWeight: '600', fontSize: 13 }}>{children}</Text>
+    <Tap disabled={disabled} onPress={onPress} style={{ paddingVertical: 8, paddingHorizontal: 16, borderRadius: 999, marginRight: 8, backgroundColor: fondo }}>
+      <Text style={{ color: texto, fontWeight: '600', fontSize: 13 }}>{children}</Text>
     </Tap>
   );
 }
 
-export const Segmentos = ({ opciones, valor, onChange, estilo }) => (
+export const Segmentos = ({ opciones, valor, onChange, estilo, colores, disabled = false }) => (
   <ScrollView horizontal showsHorizontalScrollIndicator={false} style={estilo}>
-    {opciones.map((o) => <Chip key={o} activo={valor === o} onPress={() => onChange(o)}>{o}</Chip>)}
+    {opciones.map((o) => <Chip key={o} activo={valor === o} onPress={() => onChange(o)} colores={colores} disabled={disabled}>{o}</Chip>)}
   </ScrollView>
 );
 

@@ -3,7 +3,7 @@ import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Defs, RadialGradient, Stop, Circle } from 'react-native-svg';
 import Animated, { Easing, useSharedValue, useAnimatedStyle, withRepeat, withTiming } from 'react-native-reanimated';
-import { useTema, fondo, luz } from '../theme';
+import { fondo, luz } from '../theme';
 
 function Luz({ i, n, color, t, w, h, size, maxOp, a0, a1 }) {
   const st = useAnimatedStyle(() => {
@@ -35,16 +35,15 @@ function Luz({ i, n, color, t, w, h, size, maxOp, a0, a1 }) {
 }
 
 export default function Bg() {
-  const { modo } = useTema();
   const { width: w, height: h } = useWindowDimensions();
   const t = useSharedValue(0);
   useEffect(() => { t.value = withRepeat(withTiming(1, { duration: luz.cicloMs, easing: Easing.linear }), -1, false); }, [t]);
-  const colores = luz.colores[modo];
+  const colores = luz.colores;
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
-      <LinearGradient colors={fondo.colores[modo]} start={fondo.start} end={fondo.end} style={StyleSheet.absoluteFill} />
-      {luz.activa[modo] && colores.map((col, i) => (
-        <Luz key={`${modo}${i}`} i={i} n={colores.length} color={col} t={t} w={w} h={h} size={w * luz.tamano} maxOp={luz.opacidad[modo]} a0={luz.altura[0]} a1={luz.altura[1]} />
+      <LinearGradient colors={fondo.colores} start={fondo.start} end={fondo.end} style={StyleSheet.absoluteFill} />
+      {luz.activa && colores.map((col, i) => (
+        <Luz key={i} i={i} n={colores.length} color={col} t={t} w={w} h={h} size={w * luz.tamano} maxOp={luz.opacidad} a0={luz.altura[0]} a1={luz.altura[1]} />
       ))}
     </View>
   );

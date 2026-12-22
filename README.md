@@ -62,19 +62,18 @@ npx expo run:android
 
 | Pantalla | Rol | Contenido |
 |---|---|---|
-| Login | todos | Acceso de paciente o "Iniciar sesión como personal de salud"; botón de tema |
+| Login | todos | Acceso de paciente o "Iniciar sesión como personal de salud" |
 | Inicio | paciente | Próxima cita, **actividad de hoy (pasos)**, especialidades y accesos rápidos (expediente, recetas, resultados) |
 | **Citas** | paciente | **Próximas**, **Pasadas** (agrupadas por mes, con la consulta, recetas y resultados de cada cita) y **Agendar** (especialidad, médico, fecha, hora, pago simulado) |
 | **Expediente** | paciente | Ficha del paciente y alergias; secciones Resumen, Consultas, Interconsultas, Recetas, Resultados e Historia (antecedentes, vacunas, signos vitales); filtro por especialidad |
 | Documentos | ambos | Escanear con cámara o galería, OCR, título y recordatorios de recetas |
 | Agenda, Pacientes | personal de salud | Citas del día y búsqueda de pacientes |
-| Perfil | todos | Apariencia (oscuro/claro), ficha de emergencia y cerrar sesión |
+| Perfil | todos | Apariencia clara, ficha de emergencia y cerrar sesión |
 
 ### Diseño y tema (`src/theme.js`)
-- **Modo claro por defecto (diseño A)**, con opción Oscuro/Claro en Perfil (y en el login). La elección se guarda en el dispositivo.
-- **Claro:** página blanca, cards negras y botones azules (opción A del lienzo de diseños). **Oscuro:** fondo `#0A0A0A`, cards grafito y botones azules (opción B).
-- `paletas`: colores de cada modo. `enTarjeta`: texto claro dentro de las cards (se aplica solo con el componente `Tarjeta`). `fondo`: degradado base de arriba-izquierda a abajo-derecha.
-- `luz`: grupo de colores de la luz de fondo, opacidad, `cicloMs` (más alto = más lento), rango de `altura` y tamaño. `luz.activa` decide en qué modo se ve: por defecto solo en el oscuro, para mantener blanca la página clara.
+- La app usa únicamente el **modo claro**: fondo blanco, cards oscuras y botones azules. No hay selector de tema.
+- `paletas.light`: colores de la app; `enTarjeta`: texto claro dentro de las cards (se aplica con `Tarjeta`).
+- `fondo`: degradado base; `luz`: configuración de la luz de fondo, desactivada para conservar el diseño claro.
 - `motion`: duración y escalonado de las animaciones. Son sobrias, sin rebote (`Enter` y `Tap` en `src/ui/Motion.js`).
 - `src/ui/kit.js`: componentes compartidos (tarjetas, botones, chips, insignias). Las pantallas no definen colores propios: todo sale del tema.
 
@@ -113,7 +112,7 @@ Diseño inspirado en la categoría "Classic" de la tienda de relojes de Xtra (wa
 | La app no abre en el emulador | Abre el emulador primero y revisa `adb devices` |
 
 ## 5. Hoja de ruta
-1. ✅ App móvil base, landing, expediente con interconsultas, modo oscuro/claro y citas organizadas.
+1. ✅ App móvil base, landing, expediente con interconsultas, modo claro y citas organizadas.
 2. Backend: Django + DRF, PostgreSQL (con pgvector) y landing en contenedores, con `docker-compose`. El JSON del expediente define los modelos.
 3. RAG sin modelo: tablas, ingesta, interfaces `Embedder`/`LLM` y endpoint de consulta filtrado por paciente.
 4. Relojes inteligentes: Health Connect / HealthKit, app para Wear OS y Apple Watch (ver documento de ideas a futuro).
@@ -121,7 +120,7 @@ Diseño inspirado en la categoría "Classic" de la tienda de relojes de Xtra (wa
 
 ## 6. Ideas
 
-**Diseño (decisión actual):** página toda en blanco, cards con fondo negro y botones azules, minimalista y de estilo Apple, tomando como referencia la categoría "Classic" de https://xtratheme.com/elementor/watch-shop/. Aplicado en la landing y en la app: modo claro = página blanca con cards negras; modo oscuro = negro `#0A0A0A` con cards grafito; botones azules en ambos.
+**Diseño (decisión actual):** página toda en blanco, cards con fondo negro y botones azules, minimalista y de estilo Apple, tomando como referencia la categoría "Classic" de https://xtratheme.com/elementor/watch-shop/. Aplicado en la landing y en la app móvil: fondo blanco, cards negras y botones azules.
 
 **Ideas a futuro** (el documento completo, con prioridades, está en "SaludHN · Ideas a futuro"):
 - **Foto de la comida con IA**: calorías e información útil de lo que come la persona.
@@ -129,3 +128,25 @@ Diseño inspirado en la categoría "Classic" de la tienda de relojes de Xtra (wa
 - **Smartwatch**: pasos, recordatorios de medicamentos y alertas desde el reloj (primero vía Health Connect / HealthKit).
 - **Recetas para comer más sano**, a la medida de cada persona.
 - **Todo en una sola aplicación de salud**: citas, expediente, actividad, alimentación y reloj.
+
+## 7. Crear el APK y compilar la web
+
+### APK de Android
+
+El perfil `preview` de `mobile/eas.json` genera un APK instalable. Requiere una cuenta de Expo y conexión a internet; EAS compila y firma el archivo en la nube.
+
+```powershell
+cd mobile
+npx eas-cli@latest login
+npx eas-cli@latest build:configure   # solo la primera vez, para vincular el proyecto con Expo
+npx eas-cli@latest build --platform android --profile preview
+```
+
+Al finalizar, descarga el APK desde el enlace que entrega EAS. Si el proyecto ya está vinculado, omite `build:configure`. Para compilar la landing web desde la raíz:
+
+```powershell
+npm run build --prefix landing
+npm run preview --prefix landing   # vista local del build en http://localhost:4173
+```
+
+Los archivos web quedan en `landing/dist/`; para publicarlos en AWS Amplify, sigue [`AWS_AMPLIFY.md`](AWS_AMPLIFY.md).

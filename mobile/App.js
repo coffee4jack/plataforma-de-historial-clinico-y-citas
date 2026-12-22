@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { View, Pressable } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
+import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -21,7 +21,7 @@ const Tab = createBottomTabNavigator();
 const iconos = { Inicio: 'home', Citas: 'calendar', Expediente: 'folder-open', Documentos: 'scan', Perfil: 'person', Agenda: 'calendar', Pacientes: 'people' };
 
 function Raiz() {
-  const { c, modo } = useTema();
+  const { c } = useTema();
   const [usuario, setUsuario] = useState(null);
   const [citas, setCitas] = useState([]);
 
@@ -30,7 +30,7 @@ function Raiz() {
   const agendar = async (cita) => { await api.addCita(cita); setCitas(await api.listCitas()); };
   const medico = usuario?.rol === 'medico';
 
-  const tema = { ...(modo === 'dark' ? DarkTheme : DefaultTheme), colors: { ...(modo === 'dark' ? DarkTheme : DefaultTheme).colors, background: 'transparent', card: 'transparent', text: c.ink, border: c.line } };
+  const tema = { ...DefaultTheme, colors: { ...DefaultTheme.colors, background: 'transparent', card: 'transparent', text: c.ink, border: c.line } };
   const opciones = ({ route }) => ({
     animation: 'fade',
     sceneStyle: { backgroundColor: 'transparent' },
@@ -47,7 +47,7 @@ function Raiz() {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
-      <StatusBar style={modo === 'dark' ? 'light' : 'dark'} />
+      <StatusBar style="dark" />
       <Bg />
       {!usuario ? <Login onLogin={entrar} /> : (
         <NavigationContainer theme={tema}>

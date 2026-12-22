@@ -1,14 +1,12 @@
 import { useState } from 'react';
-import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
 import { useTema } from '../theme';
 import { Enter, Tap } from '../ui/Motion';
 import { T, Boton, Campo } from '../ui/kit';
 import { api } from '../data/repo';
 
 export default function Login({ onLogin }) {
-  const { c, modo, setModo } = useTema();
+  const { c } = useTema();
   const [medico, setMedico] = useState(false);
   const [identidad, setIdentidad] = useState('');
   const [clave, setClave] = useState('');
@@ -21,11 +19,6 @@ export default function Login({ onLogin }) {
 
   return (
     <SafeAreaView style={{ flex: 1, padding: 24, justifyContent: 'center' }}>
-      <View style={{ position: 'absolute', top: 48, right: 24 }}>
-        <Tap onPress={() => setModo(modo === 'dark' ? 'light' : 'dark')} accessibilityLabel="Cambiar tema">
-          <Ionicons name={modo === 'dark' ? 'sunny-outline' : 'moon-outline'} size={24} color={c.ink} />
-        </Tap>
-      </View>
       <Enter><T v="h1" style={{ fontSize: 38 }}>SaludHN</T></Enter>
       <Enter i={1}><T v="mute" style={{ marginBottom: 28, fontSize: 16 }}>{medico ? 'Acceso para personal de salud' : 'Tu expediente y tus citas, sin filas.'}</T></Enter>
       <Enter i={2}><Campo placeholder="Número de identidad" keyboardType="number-pad" value={identidad} onChangeText={setIdentidad} /></Enter>

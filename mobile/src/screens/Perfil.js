@@ -5,7 +5,7 @@ import { Pantalla, T, Tarjeta, Boton, Segmentos } from '../ui/kit';
 import { api } from '../data/repo';
 
 export default function Perfil({ usuario, onSalir }) {
-  const { c, modo, setModo } = useTema();
+  const { c } = useTema();
   const [e, setE] = useState(null);
   useEffect(() => { api.getExpediente().then(setE); }, []);
   const paciente = usuario.rol !== 'medico';
@@ -17,7 +17,13 @@ export default function Perfil({ usuario, onSalir }) {
 
       <Tarjeta i={2}>
         <T v="h3">Apariencia</T>
-        <Segmentos opciones={['Oscuro', 'Claro']} valor={modo === 'dark' ? 'Oscuro' : 'Claro'} onChange={(v) => setModo(v === 'Oscuro' ? 'dark' : 'light')} estilo={{ marginTop: 10 }} />
+        <Segmentos
+          opciones={['Claro']}
+          valor="Claro"
+          disabled
+          colores={{ activoFondo: '#0071E3', activoTexto: '#FFFFFF', inactivoFondo: '#F5F5F7', inactivoTexto: '#1D1D1F' }}
+          estilo={{ marginTop: 10 }}
+        />
       </Tarjeta>
 
       {paciente && e && (
@@ -29,7 +35,7 @@ export default function Perfil({ usuario, onSalir }) {
         </Tarjeta>
       )}
 
-      <Enter i={4}><Boton suave onPress={onSalir} style={{ marginTop: 24, backgroundColor: `${c.alert}22` }}>Cerrar sesión</Boton></Enter>
+      <Enter i={4}><Boton suave onPress={onSalir} style={{ marginTop: 24, backgroundColor: '#0A0A0A' }}>Cerrar sesión</Boton></Enter>
     </Pantalla>
   );
 }
