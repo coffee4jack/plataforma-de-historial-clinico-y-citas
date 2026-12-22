@@ -43,7 +43,7 @@ export default function Bg() {
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
       <LinearGradient colors={fondo.colores[modo]} start={fondo.start} end={fondo.end} style={StyleSheet.absoluteFill} />
-      {colores.map((col, i) => (
+      {luz.activa[modo] && colores.map((col, i) => (
         <Luz key={`${modo}${i}`} i={i} n={colores.length} color={col} t={t} w={w} h={h} size={w * luz.tamano} maxOp={luz.opacidad[modo]} a0={luz.altura[0]} a1={luz.altura[1]} />
       ))}
     </View>

@@ -25,7 +25,7 @@ git clone https://github.com/coffee4jack/plataforma-de-historial-clinico-y-citas
 cd plataforma-de-historial-clinico-y-citas
 npm run setup        # instala landing, mobile y raíz
 ```
-Si falta alguna dependencia de la app, instálala **dentro de `mobile`** y con `npx expo install <paquete>` (elige la versión compatible con el SDK).
+Si falta alguna dependencia de la app, instálala **dentro de `mobile`** y con `npx expo install <paquete>` (elige la versión compatible con el SDK). Todas las dependencias actuales (incluido `expo-sensors` para el contador de pasos) ya están en `mobile/package.json`.
 
 ## 2. Cómo correr
 
@@ -43,12 +43,19 @@ npm run landing                   # http://localhost:5173
 npm run dev
 ```
 
-**Build**
+**Build / APK** (paquete Android `com.saludhn.app`, configurado en `mobile/app.json` y `mobile/eas.json`)
 ```powershell
 cd mobile
-npx expo run:android                                      # build de desarrollo con OCR real (ML Kit)
-npx eas-cli build -p android --profile preview            # APK en la nube de Expo (requiere cuenta)
-npx expo prebuild; cd android; .\gradlew assembleRelease  # APK local
+# APK instalable en la nube de Expo (requiere cuenta gratuita de Expo)
+npx eas-cli login
+npx eas-cli build -p android --profile preview      # al terminar da un enlace para descargar el .apk
+
+# APK local (requiere Android Studio y ANDROID_HOME; incluye el OCR real de ML Kit)
+npx expo run:android --variant release
+# el archivo queda en mobile\android\app\build\outputs\apk\release\app-release.apk
+
+# Build de desarrollo con OCR real, conectado al emulador
+npx expo run:android
 ```
 
 ## 3. App móvil
@@ -56,7 +63,7 @@ npx expo prebuild; cd android; .\gradlew assembleRelease  # APK local
 | Pantalla | Rol | Contenido |
 |---|---|---|
 | Login | todos | Acceso de paciente o "Iniciar sesión como personal de salud"; botón de tema |
-| Inicio | paciente | Próxima cita, especialidades y accesos rápidos (expediente, recetas, resultados) |
+| Inicio | paciente | Próxima cita, **actividad de hoy (pasos)**, especialidades y accesos rápidos (expediente, recetas, resultados) |
 | **Citas** | paciente | **Próximas**, **Pasadas** (agrupadas por mes, con la consulta, recetas y resultados de cada cita) y **Agendar** (especialidad, médico, fecha, hora, pago simulado) |
 | **Expediente** | paciente | Ficha del paciente y alergias; secciones Resumen, Consultas, Interconsultas, Recetas, Resultados e Historia (antecedentes, vacunas, signos vitales); filtro por especialidad |
 | Documentos | ambos | Escanear con cámara o galería, OCR, título y recordatorios de recetas |
@@ -64,9 +71,10 @@ npx expo prebuild; cd android; .\gradlew assembleRelease  # APK local
 | Perfil | todos | Apariencia (oscuro/claro), ficha de emergencia y cerrar sesión |
 
 ### Diseño y tema (`src/theme.js`)
-- **Modo oscuro por defecto**, con opción Oscuro/Claro en Perfil (y en el login). La elección se guarda en el dispositivo.
-- `paletas`: colores de cada modo. `fondo`: degradado base de arriba-izquierda a abajo-derecha.
-- `luz`: grupo de colores de la luz de fondo, opacidad, `cicloMs` (más alto = más lento), rango de `altura` y tamaño. Cada color aparece y desaparece lentamente cambiando de posición y de altura.
+- **Modo claro por defecto (diseño A)**, con opción Oscuro/Claro en Perfil (y en el login). La elección se guarda en el dispositivo.
+- **Claro:** página blanca, cards negras y botones azules (opción A del lienzo de diseños). **Oscuro:** fondo `#0A0A0A`, cards grafito y botones azules (opción B).
+- `paletas`: colores de cada modo. `enTarjeta`: texto claro dentro de las cards (se aplica solo con el componente `Tarjeta`). `fondo`: degradado base de arriba-izquierda a abajo-derecha.
+- `luz`: grupo de colores de la luz de fondo, opacidad, `cicloMs` (más alto = más lento), rango de `altura` y tamaño. `luz.activa` decide en qué modo se ve: por defecto solo en el oscuro, para mantener blanca la página clara.
 - `motion`: duración y escalonado de las animaciones. Son sobrias, sin rebote (`Enter` y `Tap` en `src/ui/Motion.js`).
 - `src/ui/kit.js`: componentes compartidos (tarjetas, botones, chips, insignias). Las pantallas no definen colores propios: todo sale del tema.
 
@@ -75,8 +83,14 @@ npx expo prebuild; cd android; .\gradlew assembleRelease  # APK local
 - `repo.js` es la **única capa de datos**: hoy lee ese JSON y AsyncStorage; para la API real solo se cambia el interior de sus funciones (los `TODO` marcan los endpoints).
 - `mock.js`: catálogo temporal de médicos y datos del personal de salud.
 
+### Contador de pasos (`src/services/pasos.js`)
+- Usa el podómetro del teléfono (`expo-sensors`) y muestra pasos, distancia y gasto **aproximados**, con una meta diaria (`META_PASOS`) y los últimos 7 días. Distancia y gasto se calculan con la estatura y el peso del expediente.
+- **Android**: el sensor cuenta mientras la app está abierta; el total del día se acumula y se guarda. **iOS**: consulta el historial real del día. Se pide el permiso de actividad física.
+- Expo Go para Android no incluye el permiso de actividad física que requiere el podómetro. Para contar pasos reales en Android, crea e instala un development build (`npx expo run:android`) en un dispositivo compatible. Los emuladores pueden no tener podómetro; en desarrollo se muestra un botón de demostración.
+- Los pasos se guardan con `api.getPasos()` / `api.setPasosDia()` (listos para la API). A futuro se leerán de Health Connect / HealthKit y de relojes inteligentes.
+
 ### Estructura
-- `src/ui/`: `Bg` (fondo animado), `Motion` (animaciones), `kit` (componentes).
+- `src/ui/`: `Bg` (fondo animado), `Motion` (animaciones), `kit` (componentes), `Anillo` (progreso circular).
 - `src/utils/fechas.js`: fechas en español.
 - `src/services/`: `ocr.js` (escaneo, OCR y extracción de recetas) y `notify.js` (recordatorios locales).
 - `src/screens/` pacientes y `src/screens/medico/` personal de salud.
@@ -84,7 +98,7 @@ npx expo prebuild; cd android; .\gradlew assembleRelease  # APK local
 **OCR**: en Expo Go el texto es **simulado**; para OCR real usa `npx expo run:android`.
 
 ## 3b. Landing
-Diseño inspirado en tiendas de tecnología (barra promocional, categorías, banners, cinta de mensajes, cuadrícula de servicios y pie de 4 columnas), con modo oscuro por defecto y botón de tema. Los colores y la luz de fondo están en `landing/src/index.css`. Es una web estática: se publica con AWS Amplify (ver `AWS_AMPLIFY.md`) y, más adelante, en su propio contenedor.
+Diseño inspirado en la categoría "Classic" de la tienda de relojes de Xtra (watch-shop), con estilo Apple: **página blanca, cards con fondo negro y botones azules** (el botón sobresale por el borde inferior de cada card). Incluye portada en card negra, especialidades, módulos con filtros (Todos, Disponible, Nuevo, Pronto) y pie claro. Los colores y la tipografía están en `landing/src/index.css` (`@theme`). Es una web estática: se publica con AWS Amplify (ver `AWS_AMPLIFY.md`) y, más adelante, en su propio contenedor.
 
 ## 4. Solución de problemas
 
@@ -102,4 +116,16 @@ Diseño inspirado en tiendas de tecnología (barra promocional, categorías, ban
 1. ✅ App móvil base, landing, expediente con interconsultas, modo oscuro/claro y citas organizadas.
 2. Backend: Django + DRF, PostgreSQL (con pgvector) y landing en contenedores, con `docker-compose`. El JSON del expediente define los modelos.
 3. RAG sin modelo: tablas, ingesta, interfaces `Embedder`/`LLM` y endpoint de consulta filtrado por paciente.
-4. Expediente en la web (mismo JSON/API), login inteligente (huella, correo, teléfono), acceso de emergencia, medicamentos y farmacias, pagos reales.
+4. Relojes inteligentes: Health Connect / HealthKit, app para Wear OS y Apple Watch (ver documento de ideas a futuro).
+5. Expediente en la web (mismo JSON/API), login inteligente (huella, correo, teléfono), acceso de emergencia, medicamentos y farmacias, pagos reales.
+
+## 6. Ideas
+
+**Diseño (decisión actual):** página toda en blanco, cards con fondo negro y botones azules, minimalista y de estilo Apple, tomando como referencia la categoría "Classic" de https://xtratheme.com/elementor/watch-shop/. Aplicado en la landing y en la app: modo claro = página blanca con cards negras; modo oscuro = negro `#0A0A0A` con cards grafito; botones azules en ambos.
+
+**Ideas a futuro** (el documento completo, con prioridades, está en "SaludHN · Ideas a futuro"):
+- **Foto de la comida con IA**: calorías e información útil de lo que come la persona.
+- **Gráficas de salud**: peso, estatura y otras medidas con su evolución en el tiempo.
+- **Smartwatch**: pasos, recordatorios de medicamentos y alertas desde el reloj (primero vía Health Connect / HealthKit).
+- **Recetas para comer más sano**, a la medida de cada persona.
+- **Todo en una sola aplicación de salud**: citas, expediente, actividad, alimentación y reloj.

@@ -17,3 +17,7 @@ export const proximosDias = (n = 7) => Array.from({ length: n }, (_, k) => {
   const d = new Date(); d.setDate(d.getDate() + k + 1);
   return { iso: aISO(d), etiqueta: DIAS[d.getDay()], num: d.getDate() };
 });
+export const ultimosDias = (n = 7) => Array.from({ length: n }, (_, k) => {
+  const d = new Date(); d.setDate(d.getDate() - (n - 1 - k));
+  return { iso: aISO(d), letra: DIAS[d.getDay()][0].toUpperCase() };
+});

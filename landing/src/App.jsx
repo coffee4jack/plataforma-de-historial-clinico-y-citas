@@ -1,177 +1,151 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
-const enlaces = [['Servicios', '#servicios'], ['Especialidades', '#especialidades'], ['Personal de salud', '#personal'], ['Seguridad', '#seguridad']]
-const especialidades = [['🩺', 'Medicina general'], ['👶', 'Pediatría'], ['❤️', 'Cardiología'], ['🧴', 'Dermatología'], ['🤰', 'Ginecología'], ['🧪', 'Laboratorio']]
-const servicios = [
-  ['Citas en línea', 'Agenda con tu médico sin hacer fila.', 'Disponible'],
-  ['Pagos desde el teléfono', 'Paga tu consulta antes de salir de casa.', 'Disponible'],
-  ['Expediente único', 'Consultas, resultados y recetas en un solo lugar.', 'Nuevo'],
-  ['Interconsultas', 'Sigue cada derivación entre especialidades.', 'Nuevo'],
-  ['Escáner de documentos', 'Escanea recetas y resultados; la app lee el texto.', 'Nuevo'],
-  ['Recordatorios de recetas', 'Avisos para tomar tu medicamento a tiempo.', 'Nuevo'],
-  ['Disponibilidad de medicamentos', 'Consulta en qué farmacia hay existencias.', 'Pronto'],
-  ['Asistente para médicos', 'Búsqueda inteligente dentro del expediente del paciente.', 'Pronto'],
-]
-const personal = [
-  ['Agenda y pacientes', 'Citas del día y búsqueda de pacientes en un solo panel.'],
-  ['Expediente completo', 'Antecedentes, signos vitales, resultados e interconsultas.'],
-  ['Acceso con trazabilidad', 'Cada consulta al expediente queda registrada.'],
-]
-const cinta = ['Citas sin filas', 'Expediente único', 'Recetas con recordatorio', 'Pagos desde el teléfono', 'Interconsultas al día']
+const Ic = ({ children }) => (
+  <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
+)
+const I = {
+  cal: <Ic><rect x="3" y="4" width="18" height="18" rx="3" /><path d="M16 2v4M8 2v4M3 10h18" /></Ic>,
+  carpeta: <Ic><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></Ic>,
+  scan: <Ic><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10" /></Ic>,
+  pulso: <Ic><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></Ic>,
+  reloj: <Ic><circle cx="12" cy="12" r="6" /><path d="M12 9v3l1.5 1.5M16.5 17.3 16 22H8l-.5-4.7M7.5 6.7 8 2h8l.5 4.7" /></Ic>,
+  brillo: <Ic><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" /></Ic>,
+  camara: <Ic><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" /><circle cx="12" cy="14" r="3.5" /></Ic>,
+  grafica: <Ic><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" /></Ic>,
+  hoja: <Ic><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8" /></Ic>,
+  maletin: <Ic><rect x="3" y="7" width="18" height="14" rx="3" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M12 11v6M9 14h6" /></Ic>,
+  carita: <Ic><circle cx="12" cy="12" r="9" /><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" /></Ic>,
+  corazon: <Ic><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z" /></Ic>,
+  gota: <Ic><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" /></Ic>,
+  flor: <Ic><circle cx="12" cy="12" r="3" /><path d="M12 3a3 3 0 0 1 0 6M12 21a3 3 0 0 1 0-6M3 12a3 3 0 0 1 6 0M21 12a3 3 0 0 1-6 0" /></Ic>,
+}
 
-function Luces() {
-  return ['var(--luz-1)', 'var(--luz-2)', 'var(--luz-3)', 'var(--luz-4)'].map((c, i) => (
-    <div key={c} className="luz" aria-hidden="true" style={{ background: c, animationDelay: `${-i * 14}s` }} />
-  ))
+const enlaces = [['Especialidades', '#especialidades'], ['Módulos', '#modulos'], ['Actividad', '#actividad'], ['Seguridad', '#seguridad']]
+const especialidades = [[I.maletin, 'Medicina general'], [I.carita, 'Pediatría'], [I.corazon, 'Cardiología'], [I.gota, 'Dermatología'], [I.flor, 'Ginecología']]
+const modulos = [
+  [I.cal, 'Citas', 'Próximas, pasadas y agendar en tres toques.', 'Disponible'],
+  [I.carpeta, 'Expediente', 'Consultas, interconsultas, recetas y resultados.', 'Nuevo'],
+  [I.scan, 'Documentos', 'Escanea una receta y la app lee el texto.', 'Nuevo'],
+  [I.pulso, 'Actividad', 'Pasos aproximados con el sensor del teléfono.', 'Nuevo'],
+  [I.reloj, 'Reloj inteligente', 'Pasos, recordatorios y alertas en tu muñeca.', 'Pronto'],
+  [I.camara, 'Foto de tu comida', 'Calorías e información útil de lo que comes.', 'Pronto'],
+  [I.grafica, 'Gráficas de salud', 'Tu peso, tu estatura y más, con su evolución.', 'Pronto'],
+  [I.hoja, 'Recetas saludables', 'Ideas para comer mejor, a tu medida.', 'Pronto'],
+  [I.brillo, 'Asistente para médicos', 'Búsqueda inteligente dentro del expediente.', 'Pronto'],
+]
+const filtros = ['Todos', 'Disponible', 'Nuevo', 'Pronto']
+
+function Boton({ href = '#', suave, pequeno, children, className = '' }) {
+  const tam = pequeno ? 'px-5 py-2 text-sm' : 'px-8 py-3.5 text-[15px]'
+  const est = suave ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-accent text-white shadow-[0_8px_24px_-8px_rgba(0,113,227,0.8)] hover:bg-accent-hover'
+  return <a href={href} className={`inline-flex items-center justify-center rounded-full font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${tam} ${est} ${className}`}>{children}</a>
+}
+
+// Card negra con botón azul que sobresale por el borde inferior.
+function Carta({ icono, titulo, texto, etiqueta, accion = 'Ver más' }) {
+  return (
+    <li className="relative flex flex-col items-center rounded-[28px] bg-card px-7 pb-14 pt-10 text-center text-white">
+      {etiqueta && <span className="absolute right-5 top-5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/80">{etiqueta}</span>}
+      <span className="text-white">{icono}</span>
+      <h3 className="mt-6 text-xl font-semibold tracking-tight">{titulo}</h3>
+      {texto && <p className="mt-2 text-sm text-white/60">{texto}</p>}
+      <Boton pequeno className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2">{accion}</Boton>
+    </li>
+  )
 }
 
 function Telefono() {
+  const perim = 2 * Math.PI * 58
   return (
-    <div className="relative mx-auto w-72" aria-hidden="true">
-      <div className="rounded-[2.4rem] border border-line bg-card p-5 shadow-2xl backdrop-blur-xl">
-        <p className="text-sm text-mute">Bienvenida</p>
-        <p className="text-xl font-extrabold">María López</p>
-        <div className="mt-4 rounded-2xl bg-linear-to-br from-accent to-accent2 p-4 text-white">
-          <p className="text-xs opacity-80">Tu próxima cita</p>
-          <p className="mt-1 font-bold">Dr. Mario Cruz</p>
-          <p className="text-sm opacity-90">Cardiología · 20 ene · 09:00</p>
-        </div>
-        <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
-          <div className="rounded-xl border border-line p-3"><p className="text-mute">Recetas</p><p className="font-bold">1 vigente</p></div>
-          <div className="rounded-xl border border-line p-3"><p className="text-mute">Consultas</p><p className="font-bold">4 en total</p></div>
-        </div>
+    <div className="mx-auto w-64 rounded-[2.6rem] bg-white p-5 text-ink shadow-2xl" aria-hidden="true">
+      <p className="text-xs text-mute">Actividad de hoy</p>
+      <div className="relative mx-auto mt-3 grid size-36 place-items-center">
+        <svg width="144" height="144" className="absolute -rotate-90">
+          <circle cx="72" cy="72" r="58" fill="none" stroke="#e8e8ed" strokeWidth="10" />
+          <circle cx="72" cy="72" r="58" fill="none" stroke="#0071e3" strokeWidth="10" strokeLinecap="round" strokeDasharray={perim} strokeDashoffset={perim * 0.3} />
+        </svg>
+        <div className="text-center"><p className="text-2xl font-bold">4,320</p><p className="text-[11px] text-mute">de 6,000 pasos</p></div>
       </div>
-      <span className="absolute -left-6 top-10 rounded-full bg-accent px-3 py-1 text-xs font-bold text-white shadow-lg">Cita confirmada ✓</span>
-      <span className="absolute -right-4 bottom-12 rounded-full border border-line bg-card px-3 py-1 text-xs font-bold backdrop-blur-xl">Receta nueva</span>
+      <div className="mt-4 rounded-2xl bg-soft p-3 text-xs"><p className="text-mute">Próxima cita</p><p className="font-semibold">Dr. Mario Cruz · Cardiología</p></div>
     </div>
   )
 }
 
-function Boton({ href = '#', suave, children }) {
-  const base = 'inline-flex items-center rounded-full px-6 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
-  return <a href={href} className={`${base} ${suave ? 'border border-line text-ink hover:bg-card' : 'bg-accent text-white hover:brightness-110'}`}>{children}</a>
-}
-
 export default function App() {
-  const [tema, setTema] = useState(() => {
-    try { return localStorage.getItem('tema') || 'dark' } catch { return 'dark' }
-  })
-  useEffect(() => {
-    document.documentElement.dataset.theme = tema
-    try { localStorage.setItem('tema', tema) } catch { /* sin almacenamiento */ }
-  }, [tema])
+  const [filtro, setFiltro] = useState('Todos')
+  const lista = modulos.filter((m) => filtro === 'Todos' || m[3] === filtro)
 
   return (
     <>
-      <Luces />
-      <div className="bg-accent px-4 py-2 text-center text-xs font-semibold text-white">Agenda tu cita sin hacer fila · Proyecto en desarrollo</div>
-
-      <header className="sticky top-0 z-10 border-b border-line bg-bg/70 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <a href="#" className="text-xl font-extrabold">Salud<span className="text-accent">HN</span></a>
-          <nav className="hidden gap-8 text-sm font-medium text-mute md:flex">
-            {enlaces.map(([t, h]) => <a key={h} href={h} className="hover:text-ink">{t}</a>)}
-          </nav>
-          <div className="flex items-center gap-3">
-            <button type="button" onClick={() => setTema(tema === 'dark' ? 'light' : 'dark')} aria-label="Cambiar tema" className="grid size-10 place-items-center rounded-full border border-line hover:bg-card">
-              {tema === 'dark' ? '☀️' : '🌙'}
-            </button>
-            <Boton>Descargar app</Boton>
-          </div>
+      <header className="sticky top-0 z-10 border-b border-line/60 bg-white/80 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
+          <a href="#" className="text-lg font-semibold tracking-tight">Salud<span className="text-accent">HN</span></a>
+          <nav className="hidden gap-9 text-sm text-mute md:flex">{enlaces.map(([t, h]) => <a key={h} href={h} className="transition-colors hover:text-ink">{t}</a>)}</nav>
+          <Boton pequeno>Descargar</Boton>
         </div>
       </header>
 
       <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-20 md:grid-cols-2">
-          <div>
-            <p className="mb-4 inline-block rounded-full border border-line bg-card px-3 py-1 text-xs font-semibold text-accent">Salud digital para Honduras</p>
-            <h1 className="text-5xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">Tu salud, sin filas y en un solo lugar.</h1>
-            <p className="mt-6 max-w-md text-lg text-mute">Agenda y paga desde el teléfono. Tu expediente te acompaña a cualquier hospital y los médicos lo encuentran en segundos.</p>
-            <div className="mt-8 flex flex-wrap gap-3"><Boton>Descargar para Android</Boton><Boton suave href="#servicios">Ver servicios</Boton></div>
-          </div>
-          <Telefono />
-        </section>
-
-        <section id="especialidades" className="mx-auto max-w-6xl px-6 py-10">
-          <h2 className="text-2xl font-extrabold">Especialidades</h2>
-          <ul className="mt-6 grid grid-cols-3 gap-4 md:grid-cols-6">
-            {especialidades.map(([ic, n]) => (
-              <li key={n} className="flex flex-col items-center gap-3 rounded-2xl border border-line bg-card p-4 text-center backdrop-blur-xl transition-transform hover:-translate-y-1">
-                <span className="grid size-14 place-items-center rounded-full bg-accent/15 text-2xl">{ic}</span>
-                <span className="text-sm font-semibold">{n}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mx-auto grid max-w-6xl gap-6 px-6 py-10 md:grid-cols-2">
-          {[['Expediente', 'Todo tu historial médico, ordenado', 'Consultas por especialidad, resultados, recetas e interconsultas.'], ['Recetas', 'Nunca olvides un medicamento', 'Escanea la receta y la app programa los recordatorios.']].map(([e, t, d], i) => (
-            <article key={e} className={`rounded-3xl border border-line p-8 backdrop-blur-xl ${i ? 'bg-linear-to-br from-accent2/25 to-transparent' : 'bg-linear-to-br from-accent/25 to-transparent'}`}>
-              <p className="text-xs font-bold text-accent">{e.toUpperCase()}</p>
-              <h3 className="mt-2 text-2xl font-extrabold">{t}</h3>
-              <p className="mt-3 max-w-sm text-mute">{d}</p>
-              <div className="mt-6"><Boton suave href="#servicios">Ver más</Boton></div>
-            </article>
-          ))}
-        </section>
-
-        <div className="overflow-hidden border-y border-line py-4" aria-hidden="true">
-          <div className="marquee flex w-max gap-10 whitespace-nowrap text-sm font-bold text-mute">
-            {[...cinta, ...cinta, ...cinta, ...cinta].map((t, i) => <span key={i}>{t} ⚡</span>)}
-          </div>
-        </div>
-
-        <section id="servicios" className="mx-auto max-w-6xl px-6 py-20">
-          <h2 className="text-3xl font-extrabold">Servicios</h2>
-          <p className="mt-2 text-mute">Lo que ya puedes hacer y lo que viene.</p>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {servicios.map(([t, d, b]) => (
-              <li key={t} className="relative rounded-2xl border border-line bg-card p-5 backdrop-blur-xl transition-transform hover:-translate-y-1">
-                <span className={`absolute right-4 top-4 rounded-full px-2 py-0.5 text-[11px] font-bold ${b === 'Pronto' ? 'bg-amber-500/20 text-amber-500' : 'bg-accent/20 text-accent'}`}>{b}</span>
-                <h3 className="mt-6 font-bold">{t}</h3>
-                <p className="mt-2 text-sm text-mute">{d}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mx-auto max-w-6xl px-6 pb-20">
-          <div className="grid items-center gap-8 rounded-3xl border border-line bg-linear-to-br from-accent/30 to-accent2/20 p-8 backdrop-blur-xl md:grid-cols-2 md:p-12">
-            <div>
-              <p className="text-xs font-bold text-accent">DESTACADO</p>
-              <h2 className="mt-2 text-3xl font-extrabold">Escanea tus documentos y deja que la app lea por ti</h2>
-              <p className="mt-3 text-mute">Fotografía una receta o un resultado: se le asigna un título y, si es una receta, se programan los recordatorios.</p>
-              <div className="mt-6"><Boton>Probar la app</Boton></div>
+        <section className="mx-auto max-w-6xl px-6 pt-10">
+          <div className="grid items-center gap-12 overflow-hidden rounded-[36px] bg-card px-8 py-16 text-white md:grid-cols-2 md:px-16 md:py-24">
+            <div className="aparece">
+              <p className="text-sm font-medium text-white/60">Salud digital para Honduras</p>
+              <h1 className="mt-4 text-5xl font-semibold leading-[1.02] tracking-tight md:text-7xl">Tu salud.<br />Sin filas.</h1>
+              <p className="mt-6 max-w-md text-lg text-white/65">Agenda y paga desde el teléfono. Tu expediente te acompaña a cualquier hospital.</p>
+              <div className="mt-9 flex flex-wrap gap-3"><Boton>Descargar para Android</Boton><Boton suave href="#modulos">Ver módulos</Boton></div>
             </div>
-            <dl className="grid grid-cols-3 gap-3 text-center">
-              {[['Sin filas', 'Citas desde casa'], ['24/7', 'Tu expediente'], ['1 solo', 'Historial']].map(([n, l]) => (
-                <div key={n} className="rounded-2xl border border-line bg-bg/40 p-4"><dt className="text-xl font-extrabold">{n}</dt><dd className="text-xs text-mute">{l}</dd></div>
-              ))}
-            </dl>
+            <Telefono />
           </div>
         </section>
 
-        <section id="personal" className="mx-auto max-w-6xl px-6 pb-20">
-          <h2 className="text-3xl font-extrabold">Para el personal de salud</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {personal.map(([t, d]) => (
-              <article key={t} className="rounded-2xl border border-line bg-card p-6 backdrop-blur-xl"><h3 className="font-bold">{t}</h3><p className="mt-2 text-sm text-mute">{d}</p></article>
+        <section id="especialidades" className="mx-auto max-w-6xl px-6 pb-8 pt-24">
+          <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">Especialidades.</h2>
+          <p className="mt-3 text-lg text-mute">Elige y agenda en segundos.</p>
+          <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-14 pb-6 md:grid-cols-3 lg:grid-cols-5">
+            {especialidades.map(([ic, n]) => <Carta key={n} icono={ic} titulo={n} accion="Agendar" />)}
+          </ul>
+        </section>
+
+        <section id="modulos" className="mx-auto max-w-6xl px-6 py-20">
+          <p className="text-sm text-mute">Inicio / Módulos</p>
+          <h2 className="mt-2 text-4xl font-semibold tracking-tight md:text-5xl">Módulos.</h2>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar módulos">
+              {filtros.map((f) => (
+                <button key={f} type="button" role="tab" aria-selected={filtro === f} onClick={() => setFiltro(f)}
+                  className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${filtro === f ? 'bg-ink text-white' : 'bg-soft text-ink hover:bg-line/60'}`}>{f}</button>
+              ))}
+            </div>
+            <p className="text-sm text-mute">Mostrando {lista.length} {lista.length === 1 ? 'módulo' : 'módulos'}</p>
+          </div>
+          <ul className="mt-12 grid gap-x-5 gap-y-14 pb-6 sm:grid-cols-2 lg:grid-cols-3">
+            {lista.map(([ic, t, d, b]) => <Carta key={t} icono={ic} titulo={t} texto={d} etiqueta={b} accion={b === 'Pronto' ? 'Avísame' : 'Ver más'} />)}
+          </ul>
+        </section>
+
+        <section id="actividad" className="mx-auto max-w-6xl px-6 pb-20">
+          <div className="rounded-[36px] bg-soft px-8 py-16 text-center md:px-16">
+            <h2 className="mx-auto max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl">Cuenta tus pasos hoy. Mañana, desde tu reloj.</h2>
+            <p className="mx-auto mt-5 max-w-xl text-lg text-mute">La app mide tus pasos aproximados con el sensor del teléfono. Estamos preparando la conexión con relojes inteligentes para recordatorios y alertas.</p>
+            <div className="mt-8"><Boton>Descargar app</Boton></div>
+          </div>
+        </section>
+
+        <section id="seguridad" className="mx-auto max-w-6xl px-6 pb-28">
+          <div className="grid gap-5 md:grid-cols-2">
+            {[['Pacientes', 'Explora las citas, el expediente y los documentos disponibles en la demostración.'], ['Personal de salud', 'Explora la vista de demostración para agenda y pacientes.']].map(([t, d]) => (
+              <article key={t} className="rounded-[28px] bg-card p-10 text-white"><h3 className="text-3xl font-semibold tracking-tight">{t}</h3><p className="mt-3 max-w-sm text-white/65">{d}</p></article>
             ))}
           </div>
-        </section>
-
-        <section id="seguridad" className="mx-auto max-w-3xl px-6 pb-24 text-center">
-          <h2 className="text-3xl font-extrabold">Tu información de salud, bajo tu control</h2>
-          <p className="mt-4 text-lg text-mute">SaludHN está en desarrollo. La app actual usa datos de ejemplo y almacenamiento local; la integración segura con un backend de salud está en la hoja de ruta.</p>
-          <div className="mt-8 flex justify-center gap-3"><Boton>Descargar app</Boton><Boton suave href="#">Soy clínica u hospital</Boton></div>
+          <p className="mx-auto mt-14 max-w-2xl text-center text-lg text-mute">SaludHN está en desarrollo. La demostración usa datos ficticios y almacenamiento local; el backend, el cifrado en servidores y el registro de accesos aún no están implementados.</p>
         </section>
       </main>
 
-      <footer className="border-t border-line">
+      <footer className="bg-soft">
         <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 text-sm sm:grid-cols-2 md:grid-cols-4">
-          <div><p className="text-lg font-extrabold">Salud<span className="text-accent">HN</span></p><p className="mt-2 text-mute">Citas, pagos y expediente médico desde el teléfono.</p></div>
-          {[['Producto', ['Citas', 'Expediente', 'Recetas']], ['Pacientes', ['Descargar app', 'Preguntas frecuentes', 'Ayuda']], ['Legal', ['Privacidad', 'Términos', 'Contacto']]].map(([t, ls]) => (
-            <div key={t}><p className="font-bold">{t}</p><ul className="mt-3 space-y-2 text-mute">{ls.map((l) => <li key={l}><a href="#" className="hover:text-ink">{l}</a></li>)}</ul></div>
+          <div><p className="text-lg font-semibold">Salud<span className="text-accent">HN</span></p><p className="mt-2 text-mute">Citas, pagos y expediente médico desde el teléfono.</p></div>
+          {[['Producto', ['Citas', 'Expediente', 'Actividad']], ['Soporte', ['Preguntas frecuentes', 'Ayuda', 'Contacto']], ['Legal', ['Privacidad', 'Términos']]].map(([t, ls]) => (
+            <div key={t}><p className="font-semibold">{t}</p><ul className="mt-3 space-y-2 text-mute">{ls.map((l) => <li key={l}><a href="#" className="hover:text-ink">{l}</a></li>)}</ul></div>
           ))}
         </div>
         <p className="border-t border-line py-5 text-center text-xs text-mute">© 2026 SaludHN. Proyecto en desarrollo.</p>

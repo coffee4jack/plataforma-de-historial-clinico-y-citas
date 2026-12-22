@@ -1,5 +1,5 @@
 import { ScrollView, View, Text, TextInput } from 'react-native';
-import { useTema } from '../theme';
+import { useTema, CardTema } from '../theme';
 import { Enter, Tap } from './Motion';
 import { dia, mesCorto } from '../utils/fechas';
 
@@ -15,16 +15,18 @@ export function T({ v = 'p', style, children, ...p }) {
 }
 
 export function Tarjeta({ children, style, i, onPress }) {
-  const { c } = useTema();
-  const base = { backgroundColor: c.card, borderColor: c.line, borderWidth: 1, borderRadius: 18, padding: 16, marginTop: 12 };
-  const cuerpo = onPress ? <Tap onPress={onPress} style={[base, style]}>{children}</Tap> : <View style={[base, style]}>{children}</View>;
+  const { c, modo } = useTema();
+  const base = { backgroundColor: c.card, borderColor: c.line, borderWidth: modo === 'dark' ? 1 : 0, borderRadius: 24, padding: 18, marginTop: 12 };
+  const cuerpo = onPress
+    ? <Tap onPress={onPress} style={[base, style]}><CardTema>{children}</CardTema></Tap>
+    : <View style={[base, style]}><CardTema>{children}</CardTema></View>;
   return i === undefined ? cuerpo : <Enter i={i}>{cuerpo}</Enter>;
 }
 
 export function Boton({ children, onPress, suave, style }) {
   const { c } = useTema();
   return (
-    <Tap onPress={onPress} style={[{ backgroundColor: suave ? `${c.accent}22` : c.accent, borderRadius: 14, paddingVertical: 14, paddingHorizontal: 20, alignItems: 'center' }, style]}>
+    <Tap onPress={onPress} style={[{ backgroundColor: suave ? `${c.accent}22` : c.accent, borderRadius: 999, paddingVertical: 14, paddingHorizontal: 24, alignItems: 'center' }, style]}>
       <Text style={{ color: suave ? c.accent : '#FFFFFF', fontWeight: '700', fontSize: 15 }}>{children}</Text>
     </Tap>
   );
@@ -33,7 +35,7 @@ export function Boton({ children, onPress, suave, style }) {
 export function Chip({ activo, children, onPress }) {
   const { c } = useTema();
   return (
-    <Tap onPress={onPress} style={{ paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, marginRight: 8, borderWidth: 1, backgroundColor: activo ? c.accent : c.card, borderColor: activo ? c.accent : c.line }}>
+    <Tap onPress={onPress} style={{ paddingVertical: 8, paddingHorizontal: 16, borderRadius: 999, marginRight: 8, backgroundColor: activo ? c.accent : c.soft }}>
       <Text style={{ color: activo ? '#FFFFFF' : c.ink, fontWeight: '600', fontSize: 13 }}>{children}</Text>
     </Tap>
   );
@@ -67,7 +69,7 @@ export function BloqueFecha({ iso }) {
 
 export function Campo(props) {
   const { c } = useTema();
-  return <TextInput placeholderTextColor={c.mute} {...props} style={[{ backgroundColor: c.card, borderWidth: 1, borderColor: c.line, borderRadius: 14, padding: 14, marginBottom: 12, fontSize: 16, color: c.ink }, props.style]} />;
+  return <TextInput placeholderTextColor={c.mute} {...props} style={[{ backgroundColor: c.field, borderRadius: 14, padding: 14, marginBottom: 12, fontSize: 16, color: c.ink }, props.style]} />;
 }
 
 export const Vacio = ({ children }) => <Enter><T v="mute" style={{ marginTop: 24, textAlign: 'center' }}>{children}</T></Enter>;

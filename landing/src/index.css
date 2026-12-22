@@ -1,42 +1,20 @@
 @import "tailwindcss";
 
-/* ===== Variables de tema (modo oscuro por defecto). Edita aquí colores y luz de fondo. ===== */
-:root {
-  --bg: #070b14; --card: rgba(17, 26, 46, 0.72); --line: rgba(255, 255, 255, 0.1);
-  --ink: #f2f6ff; --mute: #9aaac6; --accent: #0a8bff; --accent2: #7c5cff;
-  --luz-op: 0.5; --luz-1: #0a8bff; --luz-2: #7c5cff; --luz-3: #22d3ee; --luz-4: #2dd4a7;
-  color-scheme: dark;
-}
-:root[data-theme="light"] {
-  --bg: #f3f7fc; --card: rgba(255, 255, 255, 0.85); --line: rgba(10, 30, 70, 0.1);
-  --ink: #0b1630; --mute: #55657f; --accent: #0a7bea; --accent2: #6b4cf0;
-  --luz-op: 0.45; --luz-1: #7db8ff; --luz-2: #b7a6ff; --luz-3: #8fe3f2; --luz-4: #9be8cf;
-  color-scheme: light;
+/* ===== Variables de diseño: página blanca, cards negras, botones azules ===== */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  --color-ink: #1d1d1f;
+  --color-mute: #6e6e73;
+  --color-soft: #f5f5f7;
+  --color-line: #d2d2d7;
+  --color-card: #0b0b0d;
+  --color-accent: #0071e3;
+  --color-accent-hover: #0a84ff;
 }
 
-@theme inline {
-  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
-  --color-bg: var(--bg); --color-card: var(--card); --color-line: var(--line);
-  --color-ink: var(--ink); --color-mute: var(--mute); --color-accent: var(--accent); --color-accent2: var(--accent2);
-}
+html { scroll-behavior: smooth; background: #fff; }
+body { color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; }
 
-html { background: var(--bg); scroll-behavior: smooth; }
-body { color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-#root { position: relative; z-index: 0; }
-
-/* Luz animada: cada color aparece y desaparece lentamente, cambiando de posición y altura. */
-@keyframes luz {
-  0% { opacity: 0; transform: translate(-25vw, -10vh) scaleY(0.8); }
-  50% { opacity: var(--luz-op); transform: translate(25vw, 30vh) scaleY(1.2); }
-  100% { opacity: 0; transform: translate(-5vw, 70vh) scaleY(0.8); }
-}
-.luz { position: fixed; left: 0; top: 0; z-index: -1; width: min(70vw, 900px); aspect-ratio: 1; border-radius: 50%; filter: blur(90px); pointer-events: none; animation: luz 56s linear infinite; }
-
-@keyframes marquee { to { transform: translateX(-50%); } }
-.marquee { animation: marquee 40s linear infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .luz, .marquee { animation: none; }
-  .luz { opacity: 0.25; }
-}
+@keyframes aparece { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.aparece { animation: aparece 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .aparece { animation: none; } }
