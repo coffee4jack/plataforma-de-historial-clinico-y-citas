@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="900" viewBox="0 0 1920 900" fill="none">
+  <defs>
+    <linearGradient id="background" x1="120" y1="80" x2="1740" y2="860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#061326"/>
+      <stop offset=".52" stop-color="#102B52"/>
+      <stop offset="1" stop-color="#1673A6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(500 400 -410 512 1510 280)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5DC8F3" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#5DC8F3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon" x1="980" y1="840" x2="1830" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#44B8E8" stop-opacity="0"/>
+      <stop offset=".48" stop-color="#50C5ED" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#A7E9FF" stop-opacity=".08"/>
+    </linearGradient>
+    <filter id="blur" x="760" y="-180" width="1370" height="1210" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="90"/>
+    </filter>
+  </defs>
+  <path fill="url(#background)" d="M0 0h1920v900H0z"/>
+  <path fill="url(#glow)" d="M0 0h1920v900H0z"/>
+  <g filter="url(#blur)" opacity=".72">
+    <circle cx="1420" cy="410" r="330" fill="#39A9DB"/>
+    <circle cx="1750" cy="700" r="250" fill="#1C82B3"/>
+  </g>
+  <path fill="url(#ribbon)" d="M850 900c220-260 347-568 640-680 155-59 290-56 430-126v806H850Z"/>
+  <g opacity=".18" stroke="#D8F4FF" stroke-width="2">
+    <circle cx="1510" cy="416" r="202"/>
+    <circle cx="1510" cy="416" r="267"/>
+    <circle cx="1510" cy="416" r="332"/>
+    <path d="M1100 416h176l68-104 91 215 78-149 53 73h244"/>
+  </g>
+  <g opacity=".55" fill="#D8F4FF">
+    <circle cx="1510" cy="416" r="7"/>
+    <circle cx="1240" cy="246" r="4"/>
+    <circle cx="1765" cy="610" r="5"/>
+    <circle cx="1642" cy="178" r="3"/>
+  </g>
+</svg>

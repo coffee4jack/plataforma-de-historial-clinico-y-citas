@@ -15,6 +15,27 @@
 html { scroll-behavior: smooth; background: #fff; }
 body { color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; }
 
+.glass-navbar {
+  background-color: rgba(255, 255, 255, 0.68);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+.glass-navbar-menu {
+  background-color: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+/* Ajusta este valor para cambiar el desenfoque de la imagen del hero. */
+.image-cards-hero { --hero-image-blur: 7px; }
+.image-cards-hero__image {
+  filter: blur(var(--hero-image-blur));
+  transform: scale(1.04);
+}
+
 @keyframes aparece { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .aparece { animation: aparece 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .aparece { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aparece { animation: none; }
+}
