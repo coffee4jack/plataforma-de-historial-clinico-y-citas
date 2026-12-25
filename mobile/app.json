@@ -48,6 +48,12 @@
         }
       ]
     ],
-    "scheme": "saludhn"
+    "scheme": "saludhn",
+    "extra": {
+      "eas": {
+        "projectId": "e91ae5b4-f00c-497d-b72a-9a228c26232f"
+      }
+    },
+    "owner": "jacklagos"
   }
 }

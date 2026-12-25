@@ -51,13 +51,7 @@ npm run dev
 **Build / APK** (paquete Android `com.saludhn.app`, configurado en `mobile/app.json` y `mobile/eas.json`)
 ```powershell
 cd mobile
-# APK instalable en la nube de Expo (requiere cuenta gratuita de Expo)
-npx eas-cli login
-npx eas-cli build -p android --profile preview      # al terminar da un enlace para descargar el .apk
-
-# APK local (requiere Android Studio y ANDROID_HOME; incluye el OCR real de ML Kit)
-npx expo run:android --variant release
-# el archivo queda en mobile\android\app\build\outputs\apk\release\app-release.apk
+# APK para compartir: ver los pasos detallados en la sección 7
 
 # Build de desarrollo con OCR real, conectado al emulador
 npx expo run:android
@@ -151,16 +145,36 @@ Diseño inspirado en la categoría "Classic" de la tienda de relojes de Xtra (wa
 
 ### APK de Android
 
-El perfil `preview` de `mobile/eas.json` genera un APK instalable. Requiere una cuenta de Expo y conexión a internet; EAS compila y firma el archivo en la nube.
+El perfil `preview` de `mobile/eas.json` genera un APK instalable para compartir con alguien que quiera probar la app. EAS compila y firma el APK en la nube, por lo que necesitas una cuenta de Expo y conexión a internet.
 
 ```powershell
 cd mobile
+# Inicia sesión una vez por computadora (necesitas una cuenta Expo).
 npx eas-cli@latest login
-npx eas-cli@latest build:configure   # solo la primera vez, para vincular el proyecto con Expo
-npx eas-cli@latest build --platform android --profile preview
+npx eas-cli@latest whoami
+
+# Este proyecto ya está vinculado a Expo; ejecuta el build cada vez que quieras
+# compartir una nueva versión. Cambia el mensaje para identificar ese build.
+npx eas-cli@latest build --platform android --profile preview --message "SaludHN 1.2.0 para pruebas"
 ```
 
-Al finalizar, descarga el APK desde el enlace que entrega EAS. Si el proyecto ya está vinculado, omite `build:configure`. Para compilar la landing web desde la raíz:
+Cuando termine, EAS muestra un enlace del APK para descargarlo y compartirlo. También puedes consultar el estado, los registros y builds anteriores en [SaludHN · Builds en Expo](https://expo.dev/accounts/jacklagos/projects/saludhn/builds). Desde la terminal, revisa los builds recientes con:
+
+```powershell
+npx eas-cli@latest build:list --platform android --limit 10
+```
+
+Si prefieres compilarlo localmente, necesitas Android Studio con Android SDK y Java configurado:
+
+```powershell
+npx expo run:android --variant release
+```
+
+El APK local queda en `mobile\android\app\build\outputs\apk\release\app-release.apk`. Para compartirlo, envía ese archivo. Los builds de EAS quedan disponibles en el panel de Expo; los builds locales solo existen en esta computadora hasta que copies o envíes el APK. El APK local de prueba usa la firma de depuración y no se debe publicar en Google Play.
+
+### Build de la landing web
+
+Desde la raíz del repositorio:
 
 ```powershell
 npm run build --prefix landing
