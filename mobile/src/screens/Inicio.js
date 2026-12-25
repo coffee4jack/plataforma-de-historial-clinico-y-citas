@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import { View, ScrollView, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTema } from '../theme';
@@ -9,20 +10,23 @@ import { api } from '../data/repo';
 import { usePasos, META_PASOS, metrosPorPaso, kcalPorPaso } from '../services/pasos';
 import { larga, ultimosDias } from '../utils/fechas';
 
+const SALUD = [['Medidas', 'analytics', 'Mis medidas', 'Peso, presión y más'], ['Medicacion', 'medical', 'Medicación', 'Tus tomas de hoy'], ['Nutricion', 'restaurant', 'Alimentación', 'Fotos y calorías'], ['RecetasSaludables', 'leaf', 'Recetas', 'Para comer mejor']];
 const ESPECIALIDADES = [['Medicina general', 'medkit'], ['Pediatría', 'happy'], ['Cardiología', 'heart'], ['Dermatología', 'water'], ['Ginecología', 'flower']];
 
 export default function Inicio({ usuario, citas, navigation }) {
   const { c } = useTema();
   const [e, setE] = useState(null);
   const p = usePasos();
+  const [meta, setMeta] = useState(META_PASOS);
   useEffect(() => { api.getExpediente().then(setE); }, []);
+  useFocusEffect(useCallback(() => { api.getAjustes().then((a) => setMeta(a.metaPasos)); }, []));
 
   const prox = citas.filter((x) => x.estado === 'Programada').sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora))[0];
   const vitales = e?.signosVitales[0];
   const km = (p.hoy * metrosPorPaso(vitales?.talla)) / 1000;
   const kcal = Math.round(p.hoy * kcalPorPaso(vitales?.peso));
   const dias = ultimosDias(7).map((d, k, arr) => ({ ...d, n: k === arr.length - 1 ? p.hoy : p.hist[d.iso] || 0 }));
-  const tope = Math.max(META_PASOS, ...dias.map((d) => d.n));
+  const tope = Math.max(meta, ...dias.map((d) => d.n));
   const demo = __DEV__ && p.estado === 'no_disponible';
 
   const accesos = e ? [
@@ -59,7 +63,7 @@ export default function Inicio({ usuario, citas, navigation }) {
         )}
         {(p.estado === 'listo' || demo) && (
           <>
-            <View style={{ marginTop: 14 }}><Anillo valor={p.hoy} meta={META_PASOS} etiqueta={`de ${META_PASOS} pasos`} /></View>
+            <View style={{ marginTop: 14 }}><Anillo valor={p.hoy} meta={meta} etiqueta={`de ${meta} pasos`} /></View>
             <View style={{ flexDirection: 'row', gap: 28, marginTop: 14 }}>
               <View style={{ alignItems: 'center' }}><T v="h3">{km.toFixed(2)} km</T><T v="mute">distancia aprox.</T></View>
               <View style={{ alignItems: 'center' }}><T v="h3">{kcal} kcal</T><T v="mute">gasto aprox.</T></View>
@@ -67,7 +71,7 @@ export default function Inicio({ usuario, citas, navigation }) {
             <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 10, marginTop: 18, height: 56 }}>
               {dias.map((d) => (
                 <View key={d.iso} style={{ alignItems: 'center', gap: 4 }}>
-                  <View style={{ width: 14, height: 4 + 44 * (d.n / tope), borderRadius: 7, backgroundColor: d.n >= META_PASOS ? c.ok : c.accent, opacity: d.n ? 1 : 0.25 }} />
+                  <View style={{ width: 14, height: 4 + 44 * (d.n / tope), borderRadius: 7, backgroundColor: d.n >= meta ? c.ok : c.accent, opacity: d.n ? 1 : 0.25 }} />
                   <T v="mute" style={{ fontSize: 10 }}>{d.letra}</T>
                 </View>
               ))}
@@ -78,6 +82,19 @@ export default function Inicio({ usuario, citas, navigation }) {
         )}
         {p.estado === 'no_disponible' && !demo && <T v="mute" style={{ marginVertical: 14, textAlign: 'center' }}>Este dispositivo no tiene contador de pasos.</T>}
       </Tarjeta>
+
+      <Enter i={3}><T v="h3" style={{ marginTop: 24 }}>Mi salud</T></Enter>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+        {SALUD.map(([ir, ic, titulo, texto], i) => (
+          <View key={ir} style={{ width: '47.5%' }}>
+            <Tarjeta i={i + 4} onPress={() => navigation.navigate(ir)}>
+              <Ionicons name={ic} size={22} color={c.accent} />
+              <T v="h3" style={{ marginTop: 8, fontSize: 15 }}>{titulo}</T>
+              <T v="mute" style={{ fontSize: 12 }}>{texto}</T>
+            </Tarjeta>
+          </View>
+        ))}
+      </View>
 
       <Enter i={3}><T v="h3" style={{ marginTop: 24 }}>Especialidades</T></Enter>
       <Enter i={4}>

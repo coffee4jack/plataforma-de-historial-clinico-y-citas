@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { useTema } from '../theme';
 import { Enter } from '../ui/Motion';
 import { Pantalla, T, Tarjeta, Boton, Segmentos } from '../ui/kit';
+import { FilaMenu } from '../ui/extras';
 import { api } from '../data/repo';
 
-export default function Perfil({ usuario, onSalir }) {
+export default function Perfil({ usuario, onSalir, navigation }) {
   const { c } = useTema();
   const [e, setE] = useState(null);
   useEffect(() => { api.getExpediente().then(setE); }, []);
@@ -35,7 +36,15 @@ export default function Perfil({ usuario, onSalir }) {
         </Tarjeta>
       )}
 
-      <Enter i={4}><Boton suave onPress={onSalir} style={{ marginTop: 24, backgroundColor: '#0A0A0A' }}>Cerrar sesión</Boton></Enter>
+      <Tarjeta i={4}>
+        {paciente && <FilaMenu separador={false} icono="person-outline" titulo="Editar perfil" detalle="Datos personales y contacto de emergencia" onPress={() => navigation.navigate('EditarPerfil')} />}
+        {paciente && <FilaMenu icono="shield-checkmark-outline" titulo="Consentimientos" detalle="Quién puede ver tu expediente" onPress={() => navigation.navigate('Consentimientos')} />}
+        {paciente && <FilaMenu icono="eye-outline" titulo="Registro de accesos" detalle="Quién consultó tu expediente" onPress={() => navigation.navigate('Accesos')} />}
+        <FilaMenu separador={paciente} icono="settings-outline" titulo="Ajustes" detalle="Notificaciones, meta de pasos y privacidad" onPress={() => navigation.navigate('Ajustes')} />
+        <FilaMenu icono="help-circle-outline" titulo="Ayuda" detalle="Preguntas frecuentes" onPress={() => navigation.navigate('Ayuda')} />
+      </Tarjeta>
+
+      <Enter i={5}><Boton suave onPress={onSalir} style={{ marginTop: 24, backgroundColor: '#0A0A0A' }}>Cerrar sesión</Boton></Enter>
     </Pantalla>
   );
 }

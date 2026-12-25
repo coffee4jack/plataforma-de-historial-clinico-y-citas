@@ -25,5 +25,5 @@ export function Tap({ style, onPress, children, ...p }) {
   const pressIn = () => { s.value = withTiming(0.98, { duration: 100 }); };
   // eslint-disable-next-line react-hooks/immutability -- Reanimated actualiza shared values desde eventos.
   const pressOut = () => { s.value = withTiming(1, { duration: 160 }); };
-  return <AP onPressIn={pressIn} onPressOut={pressOut} onPress={onPress} style={[style, a]} {...p}>{children}</AP>;
+  return <AP hitSlop={8} onPressIn={pressIn} onPressOut={pressOut} onPress={onPress} style={[style, a]} {...p}>{children}</AP>;
 }

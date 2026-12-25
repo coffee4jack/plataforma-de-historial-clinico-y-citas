@@ -1,5 +1,6 @@
 import ActivitySection from './components/ActivitySection.jsx'
 import AudienceSection from './components/AudienceSection.jsx'
+import DoctorsSection from './components/DoctorsSection.jsx'
 import Footer from './components/Footer.jsx'
 import Header from './components/Header.jsx'
 import HeroSection from './components/HeroSection.jsx'
@@ -16,6 +17,7 @@ export default function App() {
         <SpecialtySection />
         <ImageCardsHero />
         <ModulesSection />
+        <DoctorsSection />
         <ActivitySection />
         <AudienceSection />
       </main>

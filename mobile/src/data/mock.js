@@ -11,7 +11,7 @@ export const pacientes = [
   { id: 3, nombre: 'Sofía Reyes', edad: 8, alergias: 'Ninguna', condiciones: 'Asma leve', ultima: '2026-11-05' },
 ];
 export const agenda = [
-  { hora: '08:30', paciente: 'María López', motivo: 'Control de presión', estado: 'Confirmada' },
-  { hora: '09:30', paciente: 'Carlos Mejía', motivo: 'Resultados de laboratorio', estado: 'En sala' },
-  { hora: '11:00', paciente: 'Sofía Reyes', motivo: 'Revisión de asma', estado: 'Pendiente' },
+  { hora: '08:30', pacienteId: 1, paciente: 'María López', motivo: 'Control de presión', estado: 'Confirmada' },
+  { hora: '09:30', pacienteId: 2, paciente: 'Carlos Mejía', motivo: 'Resultados de laboratorio', estado: 'En sala' },
+  { hora: '11:00', pacienteId: 3, paciente: 'Sofía Reyes', motivo: 'Revisión de asma', estado: 'Pendiente' },
 ];

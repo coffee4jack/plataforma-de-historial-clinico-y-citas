@@ -6,3 +6,22 @@ web-build/
 .env
 .env*.local
 mobile/.claude/
+
+# Seguridad: nunca subir llaves, certificados ni datos reales
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+google-services.json
+GoogleService-Info.plist
+backend/.env
+backups/
+*.sql
+*.dump
+
+# Código nativo generado por `expo prebuild`
+mobile/android/
+mobile/ios/

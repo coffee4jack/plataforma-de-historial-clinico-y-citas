@@ -8,9 +8,10 @@ import BotonEscanear from '../ui/BotonEscanear';
 import { api } from '../data/repo';
 import { escanear } from '../services/ocr';
 import { programarRecordatorios } from '../services/notify';
+import { borrarImagen, guardarImagen } from '../services/docs';
 
 // Pantalla compartida por pacientes y personal de salud.
-export default function Documentos() {
+export default function Documentos({ navigation }) {
   const { c } = useTema();
   const isFocused = useIsFocused();
   const [docs, setDocs] = useState([]);
@@ -22,13 +23,22 @@ export default function Documentos() {
     setBusy(true);
     try { const r = await escanear(fuente); if (r) setB(r); } catch (err) { Alert.alert('No se pudo escanear', String(err.message ?? err)); } finally { setBusy(false); }
   };
+  // La imagen se guarda de forma permanente en el almacenamiento privado de la app solo al pulsar Guardar.
   const guardar = async () => {
-    const n = await api.saveDoc({ titulo: b.titulo, tipo: b.tipo, texto: b.texto, uri: b.uri, recordatorios: b.recordatorios });
-    const k = await programarRecordatorios(b.recordatorios);
-    setDocs([n, ...docs]); setB(null);
-    if (k) Alert.alert('Recordatorios activados', `${k} medicamento(s) programados.`);
+    try {
+      const img = await guardarImagen(b.uri, b.ancho);
+      const n = await api.saveDoc({ titulo: b.titulo.trim() || 'Documento', tipo: b.tipo, texto: b.texto, uri: img.uri, ancho: img.ancho, alto: img.alto, recordatorios: b.recordatorios });
+      const k = await programarRecordatorios(b.recordatorios);
+      setDocs([n, ...docs]); setB(null);
+      if (k) Alert.alert('Recordatorios activados', `${k} medicamento(s) programados.`);
+    } catch (err) {
+      Alert.alert('No se pudo guardar', String(err.message ?? err));
+    }
   };
-  const borrar = async (id) => { await api.deleteDoc(id); setDocs(docs.filter((d) => d.id !== id)); };
+  const borrar = (d) => Alert.alert('Eliminar documento', `¿Borrar "${d.titulo}" de este teléfono?`, [
+    { text: 'Cancelar', style: 'cancel' },
+    { text: 'Eliminar', style: 'destructive', onPress: async () => { borrarImagen(d.uri); await api.deleteDoc(d.id); setDocs(docs.filter((x) => x.id !== d.id)); } },
+  ]);
 
   return (
     <View style={{ flex: 1 }}>
@@ -57,12 +67,13 @@ export default function Documentos() {
 
         {docs.length === 0 && !b && <Vacio>Aún no hay documentos. Escanea una receta o un resultado.</Vacio>}
         {docs.map((d, i) => (
-          <Tarjeta key={d.id} i={i} style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <Tarjeta key={d.id} i={i} onPress={() => navigation.navigate('VerDocumento', { id: d.id })} style={{ flexDirection: 'row', alignItems: 'center' }}>
+            {d.uri ? <Image source={{ uri: d.uri }} accessibilityLabel={`Miniatura de ${d.titulo}`} style={{ width: 52, height: 64, borderRadius: 10, marginRight: 12, backgroundColor: 'rgba(255,255,255,0.1)' }} /> : null}
             <View style={{ flex: 1 }}>
               <T v="h3">{d.titulo}</T>
               <T v="mute">{d.tipo} · {d.creado.slice(0, 10)}</T>
             </View>
-            <Tap onPress={() => borrar(d.id)}><T style={{ color: c.alert, fontWeight: '600' }}>Borrar</T></Tap>
+            <Tap onPress={() => borrar(d)} accessibilityRole="button"><T style={{ color: c.alert, fontWeight: '600' }}>Borrar</T></Tap>
           </Tarjeta>
         ))}
       </ScrollView>

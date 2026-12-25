@@ -2,7 +2,7 @@
   "expo": {
     "name": "SaludHN",
     "slug": "saludhn",
-    "version": "1.0.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -19,7 +19,14 @@
       "permissions": [
         "android.permission.ACTIVITY_RECOGNITION"
       ],
-      "package": "com.saludhn.app"
+      "package": "com.saludhn.app",
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -30,6 +37,14 @@
         "expo-sensors",
         {
           "motionPermission": "SaludHN usa el sensor de movimiento para contar tus pasos aproximados."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "SaludHN usa la cámara para escanear tus documentos y fotografiar tu comida.",
+          "photosPermission": "SaludHN accede a tus fotos solo cuando eliges un documento.",
+          "microphonePermission": false
         }
       ]
     ],

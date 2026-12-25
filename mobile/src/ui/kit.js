@@ -4,7 +4,7 @@ import { Enter, Tap } from './Motion';
 import { dia, mesCorto } from '../utils/fechas';
 
 export const Pantalla = ({ children }) => (
-  <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} showsVerticalScrollIndicator={false}>{children}</ScrollView>
+  <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>{children}</ScrollView>
 );
 
 const TAM = { h1: [28, '800'], h2: [18, '700'], h3: [16, '700'], p: [15, '400'], mute: [13, '400'], etq: [12, '600'] };

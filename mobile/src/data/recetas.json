@@ -1,0 +1,134 @@
+[
+  {
+    "id": "rs-1",
+    "titulo": "Sopa de frijoles con verduras",
+    "tiempo": "35 min",
+    "porciones": 4,
+    "etiquetas": [
+      "Alto en fibra",
+      "Bajo en grasa"
+    ],
+    "ingredientes": [
+      "1 taza de frijoles cocidos",
+      "1 zanahoria",
+      "1 chile dulce",
+      "1 cebolla pequeña",
+      "2 dientes de ajo",
+      "Cilantro",
+      "Sal al gusto (poca)"
+    ],
+    "pasos": [
+      "Sofríe la cebolla, el ajo y el chile dulce en una cucharada de aceite.",
+      "Agrega la zanahoria picada y los frijoles con su caldo.",
+      "Cocina 20 minutos y termina con cilantro."
+    ]
+  },
+  {
+    "id": "rs-2",
+    "titulo": "Pollo al horno con limón y ajo",
+    "tiempo": "50 min",
+    "porciones": 4,
+    "etiquetas": [
+      "Alta en proteína",
+      "Bajo en sal"
+    ],
+    "ingredientes": [
+      "4 piezas de pollo sin piel",
+      "2 limones",
+      "4 dientes de ajo",
+      "Orégano",
+      "Pimienta",
+      "Aceite de oliva (1 cucharada)"
+    ],
+    "pasos": [
+      "Marina el pollo con limón, ajo, orégano y pimienta por 20 minutos.",
+      "Hornea a 190 °C unos 35 minutos, volteando a la mitad.",
+      "Sirve con ensalada fresca."
+    ]
+  },
+  {
+    "id": "rs-3",
+    "titulo": "Ensalada de aguacate y tomate",
+    "tiempo": "10 min",
+    "porciones": 2,
+    "etiquetas": [
+      "Sin cocción",
+      "Grasas saludables"
+    ],
+    "ingredientes": [
+      "1 aguacate",
+      "2 tomates",
+      "1/2 cebolla morada",
+      "Jugo de 1 limón",
+      "Cilantro"
+    ],
+    "pasos": [
+      "Corta el aguacate y los tomates en cubos.",
+      "Mezcla con cebolla, limón y cilantro.",
+      "Sirve de inmediato."
+    ]
+  },
+  {
+    "id": "rs-4",
+    "titulo": "Avena con plátano y canela",
+    "tiempo": "12 min",
+    "porciones": 2,
+    "etiquetas": [
+      "Desayuno",
+      "Sin azúcar añadida"
+    ],
+    "ingredientes": [
+      "1 taza de avena",
+      "2 tazas de agua o leche",
+      "1 plátano maduro",
+      "Canela"
+    ],
+    "pasos": [
+      "Cocina la avena en el agua o la leche a fuego medio por 8 minutos.",
+      "Agrega el plátano en rodajas y la canela.",
+      "Sirve caliente."
+    ]
+  },
+  {
+    "id": "rs-5",
+    "titulo": "Pescado a la plancha con repollo",
+    "tiempo": "25 min",
+    "porciones": 2,
+    "etiquetas": [
+      "Alta en proteína",
+      "Bajo en grasa"
+    ],
+    "ingredientes": [
+      "2 filetes de pescado blanco",
+      "1 taza de repollo rallado",
+      "1 zanahoria rallada",
+      "Limón",
+      "Sal y pimienta (poca)"
+    ],
+    "pasos": [
+      "Sazona el pescado con limón, sal y pimienta.",
+      "Cocínalo a la plancha 4 minutos por lado.",
+      "Acompaña con el repollo y la zanahoria con limón."
+    ]
+  },
+  {
+    "id": "rs-6",
+    "titulo": "Licuado de papaya y limón",
+    "tiempo": "5 min",
+    "porciones": 2,
+    "etiquetas": [
+      "Sin azúcar añadida",
+      "Bebida"
+    ],
+    "ingredientes": [
+      "2 tazas de papaya",
+      "Jugo de 1 limón",
+      "1 taza de agua fría",
+      "Hielo"
+    ],
+    "pasos": [
+      "Licúa todo hasta que quede suave.",
+      "Sirve frío."
+    ]
+  }
+]

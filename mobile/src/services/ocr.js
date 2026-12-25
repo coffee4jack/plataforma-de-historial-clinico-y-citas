@@ -17,12 +17,16 @@ export function analizar(texto) {
 }
 
 export async function escanear(fuente = 'camara') {
-  const permiso = fuente === 'camara' ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
-  if (!permiso.granted) throw new Error('Permiso denegado');
-  const opts = { quality: 0.8 };
+  // La galería usa el selector del sistema y no necesita permiso; solo la cámara lo pide.
+  if (fuente === 'camara') {
+    const permiso = await ImagePicker.requestCameraPermissionsAsync();
+    if (!permiso.granted) throw new Error('Permiso de cámara denegado');
+  }
+  // En la cámara se activa el recorte para dejar solo el documento (como un escáner).
+  const opts = { mediaTypes: ['images'], quality: 0.9, allowsEditing: fuente === 'camara' };
   const r = fuente === 'camara' ? await ImagePicker.launchCameraAsync(opts) : await ImagePicker.launchImageLibraryAsync(opts);
   if (r.canceled) return null;
-  const uri = r.assets[0].uri;
+  const { uri, width: ancho, height: alto } = r.assets[0];
   const texto = MLKit ? (await MLKit.recognize(uri)).text : MUESTRA;
-  return { uri, texto, simulado: !MLKit, ...analizar(texto) };
+  return { uri, ancho, alto, texto, simulado: !MLKit, ...analizar(texto) };
 }

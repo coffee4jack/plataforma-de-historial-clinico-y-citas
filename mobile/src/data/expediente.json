@@ -165,7 +165,8 @@
       "dosis": "50 mg",
       "indicacion": "Una al día por la mañana",
       "duracionDias": 90,
-      "estado": "Vigente"
+      "estado": "Vigente",
+      "cadaHoras": 24
     },
     {
       "id": "rec-2",
@@ -176,7 +177,8 @@
       "dosis": "500 mg",
       "indicacion": "Cada 8 horas si hay dolor",
       "duracionDias": 3,
-      "estado": "Finalizada"
+      "estado": "Finalizada",
+      "cadaHoras": 8
     },
     {
       "id": "rec-3",
@@ -187,7 +189,8 @@
       "dosis": "Capa fina",
       "indicacion": "Dos veces al día",
       "duracionDias": 7,
-      "estado": "Finalizada"
+      "estado": "Finalizada",
+      "cadaHoras": 12
     }
   ],
   "resultados": [
@@ -308,6 +311,227 @@
       "estado": "Completada",
       "pagada": true,
       "consultaId": "con-1"
+    }
+  ],
+  "medidas": [
+    {
+      "id": "med-1",
+      "fecha": "2026-06-15",
+      "tipo": "peso",
+      "valor": 71.0,
+      "origen": "paciente"
+    },
+    {
+      "id": "med-2",
+      "fecha": "2026-07-20",
+      "tipo": "peso",
+      "valor": 70.2,
+      "origen": "paciente"
+    },
+    {
+      "id": "med-3",
+      "fecha": "2026-08-19",
+      "tipo": "peso",
+      "valor": 69.5,
+      "origen": "consulta"
+    },
+    {
+      "id": "med-4",
+      "fecha": "2026-09-15",
+      "tipo": "peso",
+      "valor": 69.0,
+      "origen": "paciente"
+    },
+    {
+      "id": "med-5",
+      "fecha": "2026-10-02",
+      "tipo": "peso",
+      "valor": 68.4,
+      "origen": "consulta"
+    },
+    {
+      "id": "med-6",
+      "fecha": "2026-10-20",
+      "tipo": "peso",
+      "valor": 68.0,
+      "origen": "consulta"
+    },
+    {
+      "id": "med-7",
+      "fecha": "2026-11-25",
+      "tipo": "peso",
+      "valor": 67.8,
+      "origen": "paciente"
+    },
+    {
+      "id": "med-8",
+      "fecha": "2026-12-15",
+      "tipo": "peso",
+      "valor": 67.5,
+      "origen": "paciente"
+    },
+    {
+      "id": "med-9",
+      "fecha": "2026-03-07",
+      "tipo": "estatura",
+      "valor": 165,
+      "origen": "consulta"
+    },
+    {
+      "id": "med-10",
+      "fecha": "2026-10-20",
+      "tipo": "estatura",
+      "valor": 165,
+      "origen": "consulta"
+    },
+    {
+      "id": "med-11",
+      "fecha": "2026-08-19",
+      "tipo": "presion",
+      "valor": 130,
+      "origen": "consulta",
+      "valor2": 84
+    },
+    {
+      "id": "med-12",
+      "fecha": "2026-10-02",
+      "tipo": "presion",
+      "valor": 138,
+      "origen": "consulta",
+      "valor2": 88
+    },
+    {
+      "id": "med-13",
+      "fecha": "2026-10-20",
+      "tipo": "presion",
+      "valor": 134,
+      "origen": "consulta",
+      "valor2": 86
+    },
+    {
+      "id": "med-14",
+      "fecha": "2026-11-10",
+      "tipo": "presion",
+      "valor": 128,
+      "origen": "paciente",
+      "valor2": 82
+    },
+    {
+      "id": "med-15",
+      "fecha": "2026-12-10",
+      "tipo": "presion",
+      "valor": 126,
+      "origen": "paciente",
+      "valor2": 80
+    },
+    {
+      "id": "med-16",
+      "fecha": "2026-08-19",
+      "tipo": "glucosa",
+      "valor": 92,
+      "origen": "consulta"
+    },
+    {
+      "id": "med-17",
+      "fecha": "2026-10-20",
+      "tipo": "glucosa",
+      "valor": 95,
+      "origen": "consulta"
+    },
+    {
+      "id": "med-18",
+      "fecha": "2026-12-01",
+      "tipo": "glucosa",
+      "valor": 93,
+      "origen": "paciente"
+    },
+    {
+      "id": "med-19",
+      "fecha": "2026-10-02",
+      "tipo": "pulso",
+      "valor": 76,
+      "origen": "consulta"
+    },
+    {
+      "id": "med-20",
+      "fecha": "2026-10-20",
+      "tipo": "pulso",
+      "valor": 72,
+      "origen": "consulta"
+    },
+    {
+      "id": "med-21",
+      "fecha": "2026-11-25",
+      "tipo": "pulso",
+      "valor": 70,
+      "origen": "paciente"
+    }
+  ],
+  "accesos": [
+    {
+      "id": "acc-1",
+      "fecha": "2026-10-20",
+      "hora": "09:12",
+      "quien": "Dr. Mario Cruz",
+      "rol": "Médico",
+      "institucion": "Hospital Escuela",
+      "motivo": "Consulta de cardiología"
+    },
+    {
+      "id": "acc-2",
+      "fecha": "2026-10-02",
+      "hora": "08:41",
+      "quien": "Dra. Ana Medina",
+      "rol": "Médico",
+      "institucion": "Clínica Central",
+      "motivo": "Control de presión arterial"
+    },
+    {
+      "id": "acc-3",
+      "fecha": "2026-10-02",
+      "hora": "08:30",
+      "quien": "Recepción",
+      "rol": "Recepción",
+      "institucion": "Clínica Central",
+      "motivo": "Registro de cita (solo datos de contacto)"
+    },
+    {
+      "id": "acc-4",
+      "fecha": "2026-08-19",
+      "hora": "14:05",
+      "quien": "Dra. Lucía Fonseca",
+      "rol": "Médico",
+      "institucion": "Hospital Escuela",
+      "motivo": "Chequeo anual"
+    },
+    {
+      "id": "acc-5",
+      "fecha": "2026-03-07",
+      "hora": "10:40",
+      "quien": "Dr. Pablo Rivera",
+      "rol": "Médico",
+      "institucion": "Clínica Central",
+      "motivo": "Consulta de dermatología"
+    }
+  ],
+  "consentimientos": [
+    {
+      "id": "cons-1",
+      "institucion": "Clínica Central",
+      "acceso": true,
+      "desde": "2026-03-07"
+    },
+    {
+      "id": "cons-2",
+      "institucion": "Hospital Escuela",
+      "acceso": true,
+      "desde": "2026-08-19"
+    },
+    {
+      "id": "cons-3",
+      "institucion": "Laboratorio Nacional",
+      "acceso": false,
+      "desde": null
     }
   ]
 }

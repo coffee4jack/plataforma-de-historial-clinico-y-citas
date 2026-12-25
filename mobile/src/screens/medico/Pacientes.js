@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { useNavigation } from '@react-navigation/native';
 import { Enter } from '../../ui/Motion';
-import { Pantalla, T, Tarjeta, Campo } from '../../ui/kit';
+import { Pantalla, T, Tarjeta, Campo, Boton } from '../../ui/kit';
 import { pacientes } from '../../data/mock';
 
 export default function Pacientes() {
+  const navigation = useNavigation();
   const [q, setQ] = useState('');
   const [abierto, setAbierto] = useState(null);
   const lista = pacientes.filter((p) => p.nombre.toLowerCase().includes(q.toLowerCase())); // TODO: GET /api/pacientes?q=
@@ -18,6 +20,7 @@ export default function Pacientes() {
               <T>Alergias: {p.alergias}</T>
               <T>Condiciones: {p.condiciones}</T>
               <T v="mute">Última consulta: {p.ultima}</T>
+              <Boton onPress={() => navigation.navigate('PacienteDetalle', { id: p.id })} style={{ marginTop: 12 }}>Abrir ficha</Boton>
             </Enter>
           )}
         </Tarjeta>

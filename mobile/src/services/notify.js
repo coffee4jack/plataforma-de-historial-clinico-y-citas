@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
-import { AndroidImportance } from 'expo-notifications';
+import { AndroidImportance, AndroidNotificationVisibility } from 'expo-notifications';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }),
@@ -9,7 +9,7 @@ Notifications.setNotificationHandler({
 // Programa un recordatorio repetido por cada medicamento detectado. Devuelve cuántos programó.
 export async function programarRecordatorios(recs) {
   if (!recs?.length) return 0;
-  if (Platform.OS === 'android') await Notifications.setNotificationChannelAsync('default', { name: 'Recordatorios', importance: AndroidImportance.DEFAULT });
+  if (Platform.OS === 'android') await Notifications.setNotificationChannelAsync('default', { name: 'Recordatorios', importance: AndroidImportance.DEFAULT, lockscreenVisibility: AndroidNotificationVisibility.PRIVATE });
   const { status } = await Notifications.requestPermissionsAsync();
   if (status !== 'granted') return 0;
   for (const r of recs) {
